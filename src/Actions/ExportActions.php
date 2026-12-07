@@ -6,6 +6,7 @@ use Chargebee\Responses\ExportResponse\CustomersExportResponse;
 use Chargebee\Responses\ExportResponse\AddonsExportResponse;
 use Chargebee\Responses\ExportResponse\ItemFamiliesExportResponse;
 use Chargebee\Responses\ExportResponse\DifferentialPricesExportResponse;
+use Chargebee\Responses\ExportResponse\FeaturesExportResponse;
 use Chargebee\Responses\ExportResponse\CreditNotesExportResponse;
 use Chargebee\Responses\ExportResponse\CouponsExportResponse;
 use Chargebee\Responses\ExportResponse\SubscriptionsExportResponse;
@@ -14,6 +15,7 @@ use Chargebee\Responses\ExportResponse\OrdersExportResponse;
 use Chargebee\Responses\ExportResponse\PlansExportResponse;
 use Chargebee\Responses\ExportResponse\AttachedItemsExportResponse;
 use Chargebee\Responses\ExportResponse\RetrieveExportResponse;
+use Chargebee\Responses\ExportResponse\EntitlementsExportResponse;
 use Chargebee\Actions\Contracts\ExportActionsInterface;
 use Chargebee\Responses\ExportResponse\PriceVariantsExportResponse;
 use Chargebee\Responses\ExportResponse\InvoicesExportResponse;
@@ -404,12 +406,12 @@ final class ExportActions implements ExportActionsInterface
     *   @param array{
     *     ramp?: array{
     *     status?: array{
-    *         in?: string,
-    *             is?: string,
+    *         is?: string,
+    *             in?: string,
     *             },
     *     subscription_id?: array{
-    *         in?: string,
-    *             is?: string,
+    *         is?: string,
+    *             in?: string,
     *             },
     *     effective_from?: array{
     *         after?: string,
@@ -1326,6 +1328,55 @@ final class ExportActions implements ExportActionsInterface
     }
 
     /**
+    *   @see https://apidocs.chargebee.com/docs/api/exports/export-entitlements?lang=php-v4
+    *   @param array{
+    *     entitlement?: array{
+    *     feature_id?: array{
+    *         is?: string,
+    *             in?: string,
+    *             },
+    *     entity_type?: array{
+    *         is?: string,
+    *             in?: string,
+    *             },
+    *     entity_id?: array{
+    *         is?: string,
+    *             in?: string,
+    *             },
+    *     },
+    * } $params Description of the parameters
+    *   
+    *   @param array<string, string> $headers
+    *   @return EntitlementsExportResponse
+    *   @throws PaymentException
+    *   @throws OperationFailedException
+    *   @throws APIError
+    *   @throws InvalidRequestException
+    *   @throws Exception
+    */
+    public function entitlements(array $params = [], array $headers = []): EntitlementsExportResponse
+    {
+        $jsonKeys = [
+        ];
+        $payload = ChargebeePayload::builder()
+        ->withEnvironment($this->env)
+        ->withHttpMethod("post")
+        ->withUriPaths(["exports","entitlements"])
+        ->withParamEncoder( new URLFormEncoder())
+        ->withSubDomain(null)
+        ->withJsonKeys($jsonKeys)
+        ->withHeaders($headers)
+        ->withParams($params)
+        ->withIdempotent(true)
+        ->withTelemetryResource("export")
+        ->withTelemetryOperation("entitlements")
+        ->build();
+        $apiRequester = new APIRequester($this->httpClientFactory, $this->env);
+        $respObject = $apiRequester->makeRequest($payload);
+        return EntitlementsExportResponse::from($respObject->data, $respObject->headers);
+    }
+
+    /**
     *   @see https://apidocs.chargebee.com/docs/api/exports/export-revenue-recognition-reports?lang=php-v4
     *   @param array{
     *     invoice?: array{
@@ -1691,6 +1742,72 @@ final class ExportActions implements ExportActionsInterface
     }
 
     /**
+    *   @see https://apidocs.chargebee.com/docs/api/exports/export-features?lang=php-v4
+    *   @param array{
+    *     feature?: array{
+    *     name?: array{
+    *         is?: string,
+    *             is_not?: string,
+    *             starts_with?: string,
+    *             in?: string,
+    *             not_in?: string,
+    *             },
+    *     id?: array{
+    *         is?: string,
+    *             is_not?: string,
+    *             starts_with?: string,
+    *             in?: string,
+    *             not_in?: string,
+    *             },
+    *     status?: array{
+    *         is?: string,
+    *             is_not?: string,
+    *             in?: string,
+    *             not_in?: string,
+    *             },
+    *     type?: array{
+    *         is?: string,
+    *             is_not?: string,
+    *             in?: string,
+    *             not_in?: string,
+    *             },
+    *     metered?: array{
+    *         is?: string,
+    *             },
+    *     },
+    * } $params Description of the parameters
+    *   
+    *   @param array<string, string> $headers
+    *   @return FeaturesExportResponse
+    *   @throws PaymentException
+    *   @throws OperationFailedException
+    *   @throws APIError
+    *   @throws InvalidRequestException
+    *   @throws Exception
+    */
+    public function features(array $params = [], array $headers = []): FeaturesExportResponse
+    {
+        $jsonKeys = [
+        ];
+        $payload = ChargebeePayload::builder()
+        ->withEnvironment($this->env)
+        ->withHttpMethod("post")
+        ->withUriPaths(["exports","features"])
+        ->withParamEncoder( new URLFormEncoder())
+        ->withSubDomain(null)
+        ->withJsonKeys($jsonKeys)
+        ->withHeaders($headers)
+        ->withParams($params)
+        ->withIdempotent(true)
+        ->withTelemetryResource("export")
+        ->withTelemetryOperation("features")
+        ->build();
+        $apiRequester = new APIRequester($this->httpClientFactory, $this->env);
+        $respObject = $apiRequester->makeRequest($payload);
+        return FeaturesExportResponse::from($respObject->data, $respObject->headers);
+    }
+
+    /**
     *   @see https://apidocs.chargebee.com/docs/api/exports/export-credit-notes?lang=php-v4
     *   @param array{
     *     credit_note?: array{
@@ -1911,8 +2028,8 @@ final class ExportActions implements ExportActionsInterface
     *     not_in?: mixed,
     *     },
     * applicable_item_price_ids?: array{
-    *     in?: mixed,
     *     is?: mixed,
+    *     in?: mixed,
     *     },
     * } $params Description of the parameters
     *   

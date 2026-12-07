@@ -201,6 +201,8 @@ final class UnbilledChargeActions implements UnbilledChargeActionsInterface
     *     unit_price_in_decimal?: string,
     *     date_from?: int,
     *     date_to?: int,
+    *     description?: string,
+    *     entity_description?: string,
     *     }>,
     *     item_tiers?: array<array{
     *     item_price_id?: string,
@@ -214,6 +216,7 @@ final class UnbilledChargeActions implements UnbilledChargeActionsInterface
     *     package_size?: int,
     *     }>,
     *     charges?: array<array{
+    *     entity_description?: string,
     *     amount?: int,
     *     amount_in_decimal?: string,
     *     description?: string,

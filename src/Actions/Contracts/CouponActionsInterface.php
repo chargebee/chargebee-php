@@ -86,8 +86,8 @@ Interface CouponActionsInterface
     *     not_in?: mixed,
     *     },
     * applicable_item_price_ids?: array{
-    *     in?: mixed,
     *     is?: mixed,
+    *     in?: mixed,
     *     },
     * } $params Description of the parameters
     *   
@@ -142,7 +142,15 @@ Interface CouponActionsInterface
     /**
     *   @see https://apidocs.chargebee.com/docs/api/coupons/update-a-coupon-for-items?lang=php-v4
     *   @param array{
-    *     item_constraints?: array<array{
+    *     accounting_detail?: array{
+    *     sku?: string,
+    *     accounting_code?: string,
+    *     accounting_category1?: string,
+    *     accounting_category2?: string,
+    *     accounting_category3?: string,
+    *     accounting_category4?: string,
+    *     },
+    * item_constraints?: array<array{
     *     constraint?: string,
     *     item_type?: string,
     *     item_price_ids?: mixed,
@@ -288,7 +296,15 @@ Interface CouponActionsInterface
     /**
     *   @see https://apidocs.chargebee.com/docs/api/coupons/create-a-coupon-for-items?lang=php-v4
     *   @param array{
-    *     item_constraints?: array<array{
+    *     accounting_detail?: array{
+    *     sku?: string,
+    *     accounting_code?: string,
+    *     accounting_category1?: string,
+    *     accounting_category2?: string,
+    *     accounting_category3?: string,
+    *     accounting_category4?: string,
+    *     },
+    * item_constraints?: array<array{
     *     constraint?: string,
     *     item_type?: string,
     *     item_price_ids?: mixed,

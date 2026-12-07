@@ -28,15 +28,9 @@ class Execution  {
     public mixed $error_detail;
     
     /**
-    *
-    * @var ?int $revision_version
-    */
-    public ?int $revision_version;
-    
-    /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "status" , "created_at" , "result" , "error_detail" , "revision_version"  ];
+    protected static array $knownFields = [ "status" , "created_at" , "result" , "error_detail"  ];
 
     /**
     * dynamic properties for resources
@@ -49,14 +43,12 @@ class Execution  {
         ?int $created_at,
         mixed $result,
         mixed $error_detail,
-        ?int $revision_version,
     )
     { 
         $this->status = $status;
         $this->created_at = $created_at;
         $this->result = $result;
-        $this->error_detail = $error_detail;
-        $this->revision_version = $revision_version;   
+        $this->error_detail = $error_detail;   
     }
 
     public static function from(array $resourceAttributes): self
@@ -65,7 +57,6 @@ class Execution  {
         $resourceAttributes['created_at'] ?? null,
         $resourceAttributes['result'] ?? null,
         $resourceAttributes['error_detail'] ?? null,
-        $resourceAttributes['revision_version'] ?? null,
         
           
         );
@@ -80,7 +71,6 @@ class Execution  {
         'created_at' => $this->created_at,
         'result' => $this->result,
         'error_detail' => $this->error_detail,
-        'revision_version' => $this->revision_version,
         
         ], function ($value) {
             return $value !== null;

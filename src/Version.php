@@ -4,7 +4,7 @@ namespace Chargebee;
 
 final class Version
 {
-	const VERSION = '4.29.0';
+	const VERSION = '4.30.0';
 }
 
 ?>

@@ -51,6 +51,7 @@ final class PricingPageSessionActions implements PricingPageSessionActionsInterf
     *     }>,
     *     redirect_url?: string,
     *     custom?: mixed,
+    *     locale?: string,
     *     } $params Description of the parameters
     *   
     *   @param array<string, string> $headers
@@ -152,9 +153,9 @@ final class PricingPageSessionActions implements PricingPageSessionActionsInterf
     *     }>,
     *     redirect_url?: string,
     *     business_entity_id?: string,
-    *     brand_id?: string,
     *     auto_select_local_currency?: bool,
     *     custom?: mixed,
+    *     locale?: string,
     *     } $params Description of the parameters
     *   
     *   @param array<string, string> $headers

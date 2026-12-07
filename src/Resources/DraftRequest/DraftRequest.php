@@ -23,9 +23,9 @@ class DraftRequest  {
     
     /**
     *
-    * @var ?string $operation_id
+    * @var ?string $reference_id
     */
-    public ?string $operation_id;
+    public ?string $reference_id;
     
     /**
     *
@@ -38,12 +38,6 @@ class DraftRequest  {
     * @var ?int $created_at
     */
     public ?int $created_at;
-    
-    /**
-    *
-    * @var ?int $resource_version
-    */
-    public ?int $resource_version;
     
     /**
     *
@@ -65,6 +59,12 @@ class DraftRequest  {
     
     /**
     *
+    * @var ?array<Execution> $executions
+    */
+    public ?array $executions;
+    
+    /**
+    *
     * @var ?bool $has_comments
     */
     public ?bool $has_comments;
@@ -77,9 +77,9 @@ class DraftRequest  {
     
     /**
     *
-    * @var ?array<Execution> $executions
+    * @var ?\Chargebee\Resources\DraftRequest\Enums\Type $type
     */
-    public ?array $executions;
+    public ?\Chargebee\Resources\DraftRequest\Enums\Type $type;
     
     /**
     *
@@ -90,7 +90,7 @@ class DraftRequest  {
     /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "id" , "path_param" , "request_uri" , "operation_id" , "executed_at" , "created_at" , "resource_version" , "updated_at" , "current_revision" , "validations" , "has_comments" , "has_citations" , "executions"  ];
+    protected static array $knownFields = [ "id" , "path_param" , "request_uri" , "reference_id" , "executed_at" , "created_at" , "updated_at" , "current_revision" , "validations" , "executions" , "has_comments" , "has_citations"  ];
 
     /**
     * dynamic properties for resources
@@ -102,32 +102,32 @@ class DraftRequest  {
         ?string $id,
         ?string $path_param,
         ?string $request_uri,
-        ?string $operation_id,
+        ?string $reference_id,
         ?int $executed_at,
         ?int $created_at,
-        ?int $resource_version,
         ?int $updated_at,
         ?DraftRevision $current_revision,
         ?array $validations,
+        ?array $executions,
         ?bool $has_comments,
         ?bool $has_citations,
-        ?array $executions,
+        ?\Chargebee\Resources\DraftRequest\Enums\Type $type,
         ?\Chargebee\Resources\DraftRequest\Enums\Status $status,
     )
     { 
         $this->id = $id;
         $this->path_param = $path_param;
         $this->request_uri = $request_uri;
-        $this->operation_id = $operation_id;
+        $this->reference_id = $reference_id;
         $this->executed_at = $executed_at;
         $this->created_at = $created_at;
-        $this->resource_version = $resource_version;
         $this->updated_at = $updated_at;
         $this->current_revision = $current_revision;
         $this->validations = $validations;
+        $this->executions = $executions;
         $this->has_comments = $has_comments;
-        $this->has_citations = $has_citations;
-        $this->executions = $executions;  
+        $this->has_citations = $has_citations;  
+        $this->type = $type;
         $this->status = $status; 
     }
 
@@ -144,18 +144,19 @@ class DraftRequest  {
         $returnData = new self( $resourceAttributes['id'] ?? null,
         $resourceAttributes['path_param'] ?? null,
         $resourceAttributes['request_uri'] ?? null,
-        $resourceAttributes['operation_id'] ?? null,
+        $resourceAttributes['reference_id'] ?? null,
         $resourceAttributes['executed_at'] ?? null,
         $resourceAttributes['created_at'] ?? null,
-        $resourceAttributes['resource_version'] ?? null,
         $resourceAttributes['updated_at'] ?? null,
         isset($resourceAttributes['current_revision']) ? DraftRevision::from($resourceAttributes['current_revision']) : null,
         $validations,
+        $executions,
         $resourceAttributes['has_comments'] ?? null,
         $resourceAttributes['has_citations'] ?? null,
-        $executions,
         
          
+        isset($resourceAttributes['type']) ? \Chargebee\Resources\DraftRequest\Enums\Type::tryFromValue($resourceAttributes['type']) : null,
+        
         isset($resourceAttributes['status']) ? \Chargebee\Resources\DraftRequest\Enums\Status::tryFromValue($resourceAttributes['status']) : null,
          
         );
@@ -169,16 +170,17 @@ class DraftRequest  {
         $data = array_filter(['id' => $this->id,
         'path_param' => $this->path_param,
         'request_uri' => $this->request_uri,
-        'operation_id' => $this->operation_id,
+        'reference_id' => $this->reference_id,
         'executed_at' => $this->executed_at,
         'created_at' => $this->created_at,
-        'resource_version' => $this->resource_version,
         'updated_at' => $this->updated_at,
+        
         
         
         'has_comments' => $this->has_comments,
         'has_citations' => $this->has_citations,
         
+        'type' => $this->type?->value,
         
         'status' => $this->status?->value,
         

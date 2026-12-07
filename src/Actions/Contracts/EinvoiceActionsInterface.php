@@ -18,12 +18,12 @@ Interface EinvoiceActionsInterface
     *     limit?: int,
     *     offset?: string,
     *     id?: array{
-    *     in?: mixed,
     *     is?: mixed,
+    *     in?: mixed,
     *     },
     * reference_id?: array{
-    *     in?: mixed,
     *     is?: mixed,
+    *     in?: mixed,
     *     },
     * updated_at?: array{
     *     after?: mixed,

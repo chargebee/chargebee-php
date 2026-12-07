@@ -23,12 +23,6 @@ class Execution  {
     
     /**
     *
-    * @var ?int $revision_version
-    */
-    public ?int $revision_version;
-    
-    /**
-    *
     * @var ?\Chargebee\Resources\Execution\Enums\Status $status
     */
     public ?\Chargebee\Resources\Execution\Enums\Status $status;
@@ -36,7 +30,7 @@ class Execution  {
     /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "created_at" , "result" , "error_detail" , "revision_version"  ];
+    protected static array $knownFields = [ "created_at" , "result" , "error_detail"  ];
 
     /**
     * dynamic properties for resources
@@ -48,14 +42,12 @@ class Execution  {
         ?int $created_at,
         mixed $result,
         mixed $error_detail,
-        ?int $revision_version,
         ?\Chargebee\Resources\Execution\Enums\Status $status,
     )
     { 
         $this->created_at = $created_at;
         $this->result = $result;
-        $this->error_detail = $error_detail;
-        $this->revision_version = $revision_version;  
+        $this->error_detail = $error_detail;  
         $this->status = $status; 
     }
 
@@ -64,7 +56,6 @@ class Execution  {
         $returnData = new self( $resourceAttributes['created_at'] ?? null,
         $resourceAttributes['result'] ?? null,
         $resourceAttributes['error_detail'] ?? null,
-        $resourceAttributes['revision_version'] ?? null,
         
          
         isset($resourceAttributes['status']) ? \Chargebee\Resources\Execution\Enums\Status::tryFromValue($resourceAttributes['status']) : null,
@@ -80,7 +71,6 @@ class Execution  {
         $data = array_filter(['created_at' => $this->created_at,
         'result' => $this->result,
         'error_detail' => $this->error_detail,
-        'revision_version' => $this->revision_version,
         
         'status' => $this->status?->value,
         

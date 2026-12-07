@@ -83,6 +83,7 @@ final class RampActions implements RampActionsInterface
     *     charge_once?: bool,
     *     charge_on_option?: string,
     *     description?: string,
+    *     proration_type?: string,
     *     }>,
     *     items_to_update?: array<array{
     *     item_price_id?: string,
@@ -96,6 +97,7 @@ final class RampActions implements RampActionsInterface
     *     charge_once?: bool,
     *     charge_on_option?: string,
     *     description?: string,
+    *     proration_type?: string,
     *     }>,
     *     item_tiers?: array<array{
     *     item_price_id?: string,
@@ -122,6 +124,7 @@ final class RampActions implements RampActionsInterface
     *     period_unit?: string,
     *     included_in_mrr?: bool,
     *     item_price_id?: string,
+    *     description?: string,
     *     }>,
     *     effective_from?: int,
     *     description?: string,
@@ -167,12 +170,12 @@ final class RampActions implements RampActionsInterface
     *     offset?: string,
     *     include_deleted?: bool,
     *     status?: array{
-    *     in?: mixed,
     *     is?: mixed,
+    *     in?: mixed,
     *     },
     * subscription_id?: array{
-    *     in?: mixed,
     *     is?: mixed,
+    *     in?: mixed,
     *     },
     * effective_from?: array{
     *     after?: mixed,
@@ -244,6 +247,7 @@ final class RampActions implements RampActionsInterface
     *     charge_once?: bool,
     *     charge_on_option?: string,
     *     description?: string,
+    *     proration_type?: string,
     *     }>,
     *     items_to_update?: array<array{
     *     item_price_id?: string,
@@ -257,6 +261,7 @@ final class RampActions implements RampActionsInterface
     *     charge_once?: bool,
     *     charge_on_option?: string,
     *     description?: string,
+    *     proration_type?: string,
     *     }>,
     *     item_tiers?: array<array{
     *     item_price_id?: string,
@@ -283,6 +288,7 @@ final class RampActions implements RampActionsInterface
     *     period_unit?: string,
     *     included_in_mrr?: bool,
     *     item_price_id?: string,
+    *     description?: string,
     *     }>,
     *     effective_from?: int,
     *     description?: string,

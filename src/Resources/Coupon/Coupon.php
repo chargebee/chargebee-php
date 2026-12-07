@@ -132,6 +132,12 @@ class Coupon  extends SupportsCustomFields  {
     
     /**
     *
+    * @var ?AccountingDetail $accounting_detail
+    */
+    public ?AccountingDetail $accounting_detail;
+    
+    /**
+    *
     * @var ?int $redemptions
     */
     public ?int $redemptions;
@@ -211,7 +217,7 @@ class Coupon  extends SupportsCustomFields  {
     /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "id" , "name" , "invoice_name" , "discount_percentage" , "discount_amount" , "discount_quantity" , "currency_code" , "duration_month" , "valid_from" , "valid_till" , "max_redemptions" , "created_at" , "archived_at" , "resource_version" , "updated_at" , "included_in_mrr" , "period" , "plan_ids" , "addon_ids" , "item_constraints" , "item_constraint_criteria" , "redemptions" , "invoice_notes" , "meta_data" , "coupon_constraints" , "deleted"  ];
+    protected static array $knownFields = [ "id" , "name" , "invoice_name" , "discount_percentage" , "discount_amount" , "discount_quantity" , "currency_code" , "duration_month" , "valid_from" , "valid_till" , "max_redemptions" , "created_at" , "archived_at" , "resource_version" , "updated_at" , "included_in_mrr" , "period" , "plan_ids" , "addon_ids" , "item_constraints" , "item_constraint_criteria" , "accounting_detail" , "redemptions" , "invoice_notes" , "meta_data" , "coupon_constraints" , "deleted"  ];
 
     /**
     * dynamic properties for resources
@@ -241,6 +247,7 @@ class Coupon  extends SupportsCustomFields  {
         ?array $addon_ids,
         ?array $item_constraints,
         ?array $item_constraint_criteria,
+        ?AccountingDetail $accounting_detail,
         ?int $redemptions,
         ?string $invoice_notes,
         mixed $meta_data,
@@ -277,6 +284,7 @@ class Coupon  extends SupportsCustomFields  {
         $this->addon_ids = $addon_ids;
         $this->item_constraints = $item_constraints;
         $this->item_constraint_criteria = $item_constraint_criteria;
+        $this->accounting_detail = $accounting_detail;
         $this->redemptions = $redemptions;
         $this->invoice_notes = $invoice_notes;
         $this->meta_data = $meta_data;
@@ -327,6 +335,7 @@ class Coupon  extends SupportsCustomFields  {
         $resourceAttributes['addon_ids'] ?? null,
         $item_constraints,
         $item_constraint_criteria,
+        isset($resourceAttributes['accounting_detail']) ? AccountingDetail::from($resourceAttributes['accounting_detail']) : null,
         $resourceAttributes['redemptions'] ?? null,
         $resourceAttributes['invoice_notes'] ?? null,
         $resourceAttributes['meta_data'] ?? null,
@@ -383,6 +392,7 @@ class Coupon  extends SupportsCustomFields  {
         'addon_ids' => $this->addon_ids,
         
         
+        
         'redemptions' => $this->redemptions,
         'invoice_notes' => $this->invoice_notes,
         'meta_data' => $this->meta_data,
@@ -410,6 +420,9 @@ class Coupon  extends SupportsCustomFields  {
         });
 
         
+        if($this->accounting_detail instanceof AccountingDetail){
+            $data['accounting_detail'] = $this->accounting_detail->toArray();
+        }
         
         if($this->item_constraints !== []){
             $data['item_constraints'] = array_map(

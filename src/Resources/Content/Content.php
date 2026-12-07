@@ -6,6 +6,8 @@ use Chargebee\Resources\Address\Address;
 use Chargebee\Resources\AdvanceInvoiceSchedule\AdvanceInvoiceSchedule;
 use Chargebee\Resources\Alert\Alert;
 use Chargebee\Resources\AlertStatus\AlertStatus;
+use Chargebee\Resources\AllowedValue\AllowedValue;
+use Chargebee\Resources\Applicability\Applicability;
 use Chargebee\Resources\AppliedRule\AppliedRule;
 use Chargebee\Resources\ApplyRule\ApplyRule;
 use Chargebee\Resources\AsyncResponse\AsyncResponse;
@@ -37,7 +39,11 @@ use Chargebee\Resources\CouponSet\CouponSet;
 use Chargebee\Resources\CpqQuoteSignature\CpqQuoteSignature;
 use Chargebee\Resources\CreditNote\CreditNote;
 use Chargebee\Resources\CreditNoteEstimate\CreditNoteEstimate;
+use Chargebee\Resources\CreditRate\CreditRate;
+use Chargebee\Resources\CreditRateOverride\CreditRateOverride;
 use Chargebee\Resources\CreditUnit\CreditUnit;
+use Chargebee\Resources\CriteriaSchema\CriteriaSchema;
+use Chargebee\Resources\CriteriaValueSchema\CriteriaValueSchema;
 use Chargebee\Resources\Currency\Currency;
 use Chargebee\Resources\CustomData\CustomData;
 use Chargebee\Resources\CustomDataSchema\CustomDataSchema;
@@ -47,7 +53,6 @@ use Chargebee\Resources\DifferentialPrice\DifferentialPrice;
 use Chargebee\Resources\Discount\Discount;
 use Chargebee\Resources\Dispute\Dispute;
 use Chargebee\Resources\Download\Download;
-use Chargebee\Resources\DraftEstimate\DraftEstimate;
 use Chargebee\Resources\DraftRequest\DraftRequest;
 use Chargebee\Resources\Einvoice\Einvoice;
 use Chargebee\Resources\EmailAttachment\EmailAttachment;
@@ -79,6 +84,7 @@ use Chargebee\Resources\ImpactedSubscription\ImpactedSubscription;
 use Chargebee\Resources\InAppSubscription\InAppSubscription;
 use Chargebee\Resources\Invoice\Invoice;
 use Chargebee\Resources\InvoiceEstimate\InvoiceEstimate;
+use Chargebee\Resources\InvoiceRetryContext\InvoiceRetryContext;
 use Chargebee\Resources\Item\Item;
 use Chargebee\Resources\ItemEntitlement\ItemEntitlement;
 use Chargebee\Resources\ItemFamily\ItemFamily;
@@ -112,6 +118,8 @@ use Chargebee\Resources\PaymentVoucher\PaymentVoucher;
 use Chargebee\Resources\PersonalizedOffer\PersonalizedOffer;
 use Chargebee\Resources\Plan\Plan;
 use Chargebee\Resources\PortalSession\PortalSession;
+use Chargebee\Resources\Preference\Preference;
+use Chargebee\Resources\PreferenceDefinition\PreferenceDefinition;
 use Chargebee\Resources\PreferenceVariant\PreferenceVariant;
 use Chargebee\Resources\PriceRamp\PriceRamp;
 use Chargebee\Resources\PriceVariant\PriceVariant;
@@ -135,6 +143,7 @@ use Chargebee\Resources\RetrySegment\RetrySegment;
 use Chargebee\Resources\Rule\Rule;
 use Chargebee\Resources\SiteMigrationDetail\SiteMigrationDetail;
 use Chargebee\Resources\Subscription\Subscription;
+use Chargebee\Resources\SubscriptionCreditRate\SubscriptionCreditRate;
 use Chargebee\Resources\SubscriptionEntitlement\SubscriptionEntitlement;
 use Chargebee\Resources\SubscriptionEntitlementsCreatedDetail\SubscriptionEntitlementsCreatedDetail;
 use Chargebee\Resources\SubscriptionEntitlementsUpdatedDetail\SubscriptionEntitlementsUpdatedDetail;
@@ -150,6 +159,7 @@ use Chargebee\Resources\UsageCharge\UsageCharge;
 use Chargebee\Resources\UsageEvent\UsageEvent;
 use Chargebee\Resources\UsageFile\UsageFile;
 use Chargebee\Resources\UsageSummary\UsageSummary;
+use Chargebee\Resources\ValueSchema\ValueSchema;
 use Chargebee\Resources\VaultedPaymentMethod\VaultedPaymentMethod;
 use Chargebee\Resources\VirtualBankAccount\VirtualBankAccount;
 use Chargebee\Resources\WebhookEndpoint\WebhookEndpoint;
@@ -184,6 +194,18 @@ class Content  {
     * @var ?AlertStatus $alertstatus
     */
     public ?AlertStatus $alertstatus;
+    
+    /**
+    *
+    * @var ?AllowedValue $allowedvalue
+    */
+    public ?AllowedValue $allowedvalue;
+    
+    /**
+    *
+    * @var ?Applicability $applicability
+    */
+    public ?Applicability $applicability;
     
     /**
     *
@@ -373,9 +395,33 @@ class Content  {
     
     /**
     *
+    * @var ?CreditRate $creditrate
+    */
+    public ?CreditRate $creditrate;
+    
+    /**
+    *
+    * @var ?CreditRateOverride $creditrateoverride
+    */
+    public ?CreditRateOverride $creditrateoverride;
+    
+    /**
+    *
     * @var ?CreditUnit $creditunit
     */
     public ?CreditUnit $creditunit;
+    
+    /**
+    *
+    * @var ?CriteriaSchema $criteriaschema
+    */
+    public ?CriteriaSchema $criteriaschema;
+    
+    /**
+    *
+    * @var ?CriteriaValueSchema $criteriavalueschema
+    */
+    public ?CriteriaValueSchema $criteriavalueschema;
     
     /**
     *
@@ -430,12 +476,6 @@ class Content  {
     * @var ?Download $download
     */
     public ?Download $download;
-    
-    /**
-    *
-    * @var ?DraftEstimate $draftestimate
-    */
-    public ?DraftEstimate $draftestimate;
     
     /**
     *
@@ -622,6 +662,12 @@ class Content  {
     * @var ?InvoiceEstimate $invoiceestimate
     */
     public ?InvoiceEstimate $invoiceestimate;
+    
+    /**
+    *
+    * @var ?InvoiceRetryContext $invoiceretrycontext
+    */
+    public ?InvoiceRetryContext $invoiceretrycontext;
     
     /**
     *
@@ -823,6 +869,18 @@ class Content  {
     
     /**
     *
+    * @var ?Preference $preference
+    */
+    public ?Preference $preference;
+    
+    /**
+    *
+    * @var ?PreferenceDefinition $preferencedefinition
+    */
+    public ?PreferenceDefinition $preferencedefinition;
+    
+    /**
+    *
     * @var ?PreferenceVariant $preferencevariant
     */
     public ?PreferenceVariant $preferencevariant;
@@ -961,6 +1019,12 @@ class Content  {
     
     /**
     *
+    * @var ?SubscriptionCreditRate $subscriptioncreditrate
+    */
+    public ?SubscriptionCreditRate $subscriptioncreditrate;
+    
+    /**
+    *
     * @var ?SubscriptionEntitlement $subscriptionentitlement
     */
     public ?SubscriptionEntitlement $subscriptionentitlement;
@@ -1051,6 +1115,12 @@ class Content  {
     
     /**
     *
+    * @var ?ValueSchema $valueschema
+    */
+    public ?ValueSchema $valueschema;
+    
+    /**
+    *
     * @var ?VaultedPaymentMethod $vaultedpaymentmethod
     */
     public ?VaultedPaymentMethod $vaultedpaymentmethod;
@@ -1070,7 +1140,7 @@ class Content  {
     /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "addon" , "address" , "advance_invoice_schedule" , "alert" , "alert_status" , "applied_rule" , "apply_rule" , "async_response" , "async_response_list" , "attached_item" , "attribute" , "billing_configuration" , "billing_line_item" , "billing_metadata" , "brand" , "business_entity" , "business_entity_transfer" , "business_rule" , "business_ruleset" , "business_ruleset_rule" , "card" , "citation" , "collections_dispute" , "collections_payment_promise" , "collections_reminder_sequence" , "column_definition" , "comment" , "configuration" , "contact" , "contract_term" , "coupon" , "coupon_code" , "coupon_set" , "cpq_quote_signature" , "credit_note" , "credit_note_estimate" , "credit_unit" , "currency" , "custom_data" , "custom_data_schema" , "customer" , "customer_entitlement" , "differential_price" , "discount" , "dispute" , "download" , "draft_estimate" , "draft_request" , "einvoice" , "email_attachment" , "email_conversation" , "email_log" , "email_message" , "entitlement" , "entitlement_override" , "estimate" , "event" , "execution" , "export" , "feature" , "filter_condition" , "gateway_error_detail" , "gateway_payment_method_token" , "gateway_request_log" , "gateway_webhook_log" , "gift" , "grant_block" , "group_by_attribute" , "group_by_recommendation" , "hierarchy" , "hosted_page" , "impacted_customer" , "impacted_item" , "impacted_item_price" , "impacted_subscription" , "in_app_subscription" , "invoice" , "invoice_estimate" , "item" , "item_entitlement" , "item_family" , "item_price" , "ledger_account_balance" , "ledger_entry" , "ledger_operation" , "metadata" , "meter" , "metered_feature" , "non_subscription" , "offer_event" , "offer_fulfillment" , "omnichannel_one_time_order" , "omnichannel_one_time_order_item" , "omnichannel_subscription" , "omnichannel_subscription_item" , "omnichannel_subscription_item_metric" , "omnichannel_subscription_item_offer" , "omnichannel_subscription_item_scheduled_change" , "omnichannel_transaction" , "order" , "organization_detail" , "payment_intent" , "payment_reference_number" , "payment_schedule" , "payment_schedule_estimate" , "payment_schedule_scheme" , "payment_source" , "payment_voucher" , "personalized_offer" , "plan" , "portal_session" , "preference_variant" , "price_ramp" , "price_variant" , "pricing_page_session" , "private_note" , "promotional_credit" , "promotional_grant" , "purchase" , "quote" , "quote_entitlement" , "quote_line_group" , "quoted_charge" , "quoted_delta_ramp" , "quoted_ramp" , "quoted_subscription" , "ramp" , "ramp_interval" , "recorded_purchase" , "resource_migration" , "retry_segment" , "rule" , "site_migration_detail" , "subscription" , "subscription_entitlement" , "subscription_entitlements_created_detail" , "subscription_entitlements_updated_detail" , "subscription_estimate" , "tax_withheld" , "third_party_payment_method" , "time_machine" , "token" , "transaction" , "unbilled_charge" , "usage" , "usage_charge" , "usage_event" , "usage_file" , "usage_summary" , "vaulted_payment_method" , "virtual_bank_account" , "webhook_endpoint"  ];
+    protected static array $knownFields = [ "addon" , "address" , "advance_invoice_schedule" , "alert" , "alert_status" , "allowed_value" , "applicability" , "applied_rule" , "apply_rule" , "async_response" , "async_response_list" , "attached_item" , "attribute" , "billing_configuration" , "billing_line_item" , "billing_metadata" , "brand" , "business_entity" , "business_entity_transfer" , "business_rule" , "business_ruleset" , "business_ruleset_rule" , "card" , "citation" , "collections_dispute" , "collections_payment_promise" , "collections_reminder_sequence" , "column_definition" , "comment" , "configuration" , "contact" , "contract_term" , "coupon" , "coupon_code" , "coupon_set" , "cpq_quote_signature" , "credit_note" , "credit_note_estimate" , "credit_rate" , "credit_rate_override" , "credit_unit" , "criteria_schema" , "criteria_value_schema" , "currency" , "custom_data" , "custom_data_schema" , "customer" , "customer_entitlement" , "differential_price" , "discount" , "dispute" , "download" , "draft_request" , "einvoice" , "email_attachment" , "email_conversation" , "email_log" , "email_message" , "entitlement" , "entitlement_override" , "estimate" , "event" , "execution" , "export" , "feature" , "filter_condition" , "gateway_error_detail" , "gateway_payment_method_token" , "gateway_request_log" , "gateway_webhook_log" , "gift" , "grant_block" , "group_by_attribute" , "group_by_recommendation" , "hierarchy" , "hosted_page" , "impacted_customer" , "impacted_item" , "impacted_item_price" , "impacted_subscription" , "in_app_subscription" , "invoice" , "invoice_estimate" , "invoice_retry_context" , "item" , "item_entitlement" , "item_family" , "item_price" , "ledger_account_balance" , "ledger_entry" , "ledger_operation" , "metadata" , "meter" , "metered_feature" , "non_subscription" , "offer_event" , "offer_fulfillment" , "omnichannel_one_time_order" , "omnichannel_one_time_order_item" , "omnichannel_subscription" , "omnichannel_subscription_item" , "omnichannel_subscription_item_metric" , "omnichannel_subscription_item_offer" , "omnichannel_subscription_item_scheduled_change" , "omnichannel_transaction" , "order" , "organization_detail" , "payment_intent" , "payment_reference_number" , "payment_schedule" , "payment_schedule_estimate" , "payment_schedule_scheme" , "payment_source" , "payment_voucher" , "personalized_offer" , "plan" , "portal_session" , "preference" , "preference_definition" , "preference_variant" , "price_ramp" , "price_variant" , "pricing_page_session" , "private_note" , "promotional_credit" , "promotional_grant" , "purchase" , "quote" , "quote_entitlement" , "quote_line_group" , "quoted_charge" , "quoted_delta_ramp" , "quoted_ramp" , "quoted_subscription" , "ramp" , "ramp_interval" , "recorded_purchase" , "resource_migration" , "retry_segment" , "rule" , "site_migration_detail" , "subscription" , "subscription_credit_rate" , "subscription_entitlement" , "subscription_entitlements_created_detail" , "subscription_entitlements_updated_detail" , "subscription_estimate" , "tax_withheld" , "third_party_payment_method" , "time_machine" , "token" , "transaction" , "unbilled_charge" , "usage" , "usage_charge" , "usage_event" , "usage_file" , "usage_summary" , "value_schema" , "vaulted_payment_method" , "virtual_bank_account" , "webhook_endpoint"  ];
 
     /**
     * dynamic properties for resources
@@ -1084,6 +1154,8 @@ class Content  {
         ?AdvanceInvoiceSchedule $advanceinvoiceschedule,
         ?Alert $alert,
         ?AlertStatus $alertstatus,
+        ?AllowedValue $allowedvalue,
+        ?Applicability $applicability,
         ?AppliedRule $appliedrule,
         ?ApplyRule $applyrule,
         ?AsyncResponse $asyncresponse,
@@ -1115,7 +1187,11 @@ class Content  {
         ?CpqQuoteSignature $cpqquotesignature,
         ?CreditNote $creditnote,
         ?CreditNoteEstimate $creditnoteestimate,
+        ?CreditRate $creditrate,
+        ?CreditRateOverride $creditrateoverride,
         ?CreditUnit $creditunit,
+        ?CriteriaSchema $criteriaschema,
+        ?CriteriaValueSchema $criteriavalueschema,
         ?Currency $currency,
         ?CustomData $customdata,
         ?CustomDataSchema $customdataschema,
@@ -1125,7 +1201,6 @@ class Content  {
         ?Discount $discount,
         ?Dispute $dispute,
         ?Download $download,
-        ?DraftEstimate $draftestimate,
         ?DraftRequest $draftrequest,
         ?Einvoice $einvoice,
         ?EmailAttachment $emailattachment,
@@ -1157,6 +1232,7 @@ class Content  {
         ?InAppSubscription $inappsubscription,
         ?Invoice $invoice,
         ?InvoiceEstimate $invoiceestimate,
+        ?InvoiceRetryContext $invoiceretrycontext,
         ?Item $item,
         ?ItemEntitlement $itementitlement,
         ?ItemFamily $itemfamily,
@@ -1190,6 +1266,8 @@ class Content  {
         ?PersonalizedOffer $personalizedoffer,
         ?Plan $plan,
         ?PortalSession $portalsession,
+        ?Preference $preference,
+        ?PreferenceDefinition $preferencedefinition,
         ?PreferenceVariant $preferencevariant,
         ?PriceRamp $priceramp,
         ?PriceVariant $pricevariant,
@@ -1213,6 +1291,7 @@ class Content  {
         ?Rule $rule,
         ?SiteMigrationDetail $sitemigrationdetail,
         ?Subscription $subscription,
+        ?SubscriptionCreditRate $subscriptioncreditrate,
         ?SubscriptionEntitlement $subscriptionentitlement,
         ?SubscriptionEntitlementsCreatedDetail $subscriptionentitlementscreateddetail,
         ?SubscriptionEntitlementsUpdatedDetail $subscriptionentitlementsupdateddetail,
@@ -1228,6 +1307,7 @@ class Content  {
         ?UsageEvent $usageevent,
         ?UsageFile $usagefile,
         ?UsageSummary $usagesummary,
+        ?ValueSchema $valueschema,
         ?VaultedPaymentMethod $vaultedpaymentmethod,
         ?VirtualBankAccount $virtualbankaccount,
         ?WebhookEndpoint $webhookendpoint,
@@ -1238,6 +1318,8 @@ class Content  {
         $this->advanceinvoiceschedule = $advanceinvoiceschedule;
         $this->alert = $alert;
         $this->alertstatus = $alertstatus;
+        $this->allowedvalue = $allowedvalue;
+        $this->applicability = $applicability;
         $this->appliedrule = $appliedrule;
         $this->applyrule = $applyrule;
         $this->asyncresponse = $asyncresponse;
@@ -1269,7 +1351,11 @@ class Content  {
         $this->cpqquotesignature = $cpqquotesignature;
         $this->creditnote = $creditnote;
         $this->creditnoteestimate = $creditnoteestimate;
+        $this->creditrate = $creditrate;
+        $this->creditrateoverride = $creditrateoverride;
         $this->creditunit = $creditunit;
+        $this->criteriaschema = $criteriaschema;
+        $this->criteriavalueschema = $criteriavalueschema;
         $this->currency = $currency;
         $this->customdata = $customdata;
         $this->customdataschema = $customdataschema;
@@ -1279,7 +1365,6 @@ class Content  {
         $this->discount = $discount;
         $this->dispute = $dispute;
         $this->download = $download;
-        $this->draftestimate = $draftestimate;
         $this->draftrequest = $draftrequest;
         $this->einvoice = $einvoice;
         $this->emailattachment = $emailattachment;
@@ -1311,6 +1396,7 @@ class Content  {
         $this->inappsubscription = $inappsubscription;
         $this->invoice = $invoice;
         $this->invoiceestimate = $invoiceestimate;
+        $this->invoiceretrycontext = $invoiceretrycontext;
         $this->item = $item;
         $this->itementitlement = $itementitlement;
         $this->itemfamily = $itemfamily;
@@ -1344,6 +1430,8 @@ class Content  {
         $this->personalizedoffer = $personalizedoffer;
         $this->plan = $plan;
         $this->portalsession = $portalsession;
+        $this->preference = $preference;
+        $this->preferencedefinition = $preferencedefinition;
         $this->preferencevariant = $preferencevariant;
         $this->priceramp = $priceramp;
         $this->pricevariant = $pricevariant;
@@ -1367,6 +1455,7 @@ class Content  {
         $this->rule = $rule;
         $this->sitemigrationdetail = $sitemigrationdetail;
         $this->subscription = $subscription;
+        $this->subscriptioncreditrate = $subscriptioncreditrate;
         $this->subscriptionentitlement = $subscriptionentitlement;
         $this->subscriptionentitlementscreateddetail = $subscriptionentitlementscreateddetail;
         $this->subscriptionentitlementsupdateddetail = $subscriptionentitlementsupdateddetail;
@@ -1382,6 +1471,7 @@ class Content  {
         $this->usageevent = $usageevent;
         $this->usagefile = $usagefile;
         $this->usagesummary = $usagesummary;
+        $this->valueschema = $valueschema;
         $this->vaultedpaymentmethod = $vaultedpaymentmethod;
         $this->virtualbankaccount = $virtualbankaccount;
         $this->webhookendpoint = $webhookendpoint;   
@@ -1394,6 +1484,8 @@ class Content  {
         isset($resourceAttributes['advance_invoice_schedule']) ? AdvanceInvoiceSchedule::from($resourceAttributes['advance_invoice_schedule']) : null,
         isset($resourceAttributes['alert']) ? Alert::from($resourceAttributes['alert']) : null,
         isset($resourceAttributes['alert_status']) ? AlertStatus::from($resourceAttributes['alert_status']) : null,
+        isset($resourceAttributes['allowed_value']) ? AllowedValue::from($resourceAttributes['allowed_value']) : null,
+        isset($resourceAttributes['applicability']) ? Applicability::from($resourceAttributes['applicability']) : null,
         isset($resourceAttributes['applied_rule']) ? AppliedRule::from($resourceAttributes['applied_rule']) : null,
         isset($resourceAttributes['apply_rule']) ? ApplyRule::from($resourceAttributes['apply_rule']) : null,
         isset($resourceAttributes['async_response']) ? AsyncResponse::from($resourceAttributes['async_response']) : null,
@@ -1425,7 +1517,11 @@ class Content  {
         isset($resourceAttributes['cpq_quote_signature']) ? CpqQuoteSignature::from($resourceAttributes['cpq_quote_signature']) : null,
         isset($resourceAttributes['credit_note']) ? CreditNote::from($resourceAttributes['credit_note']) : null,
         isset($resourceAttributes['credit_note_estimate']) ? CreditNoteEstimate::from($resourceAttributes['credit_note_estimate']) : null,
+        isset($resourceAttributes['credit_rate']) ? CreditRate::from($resourceAttributes['credit_rate']) : null,
+        isset($resourceAttributes['credit_rate_override']) ? CreditRateOverride::from($resourceAttributes['credit_rate_override']) : null,
         isset($resourceAttributes['credit_unit']) ? CreditUnit::from($resourceAttributes['credit_unit']) : null,
+        isset($resourceAttributes['criteria_schema']) ? CriteriaSchema::from($resourceAttributes['criteria_schema']) : null,
+        isset($resourceAttributes['criteria_value_schema']) ? CriteriaValueSchema::from($resourceAttributes['criteria_value_schema']) : null,
         isset($resourceAttributes['currency']) ? Currency::from($resourceAttributes['currency']) : null,
         isset($resourceAttributes['custom_data']) ? CustomData::from($resourceAttributes['custom_data']) : null,
         isset($resourceAttributes['custom_data_schema']) ? CustomDataSchema::from($resourceAttributes['custom_data_schema']) : null,
@@ -1435,7 +1531,6 @@ class Content  {
         isset($resourceAttributes['discount']) ? Discount::from($resourceAttributes['discount']) : null,
         isset($resourceAttributes['dispute']) ? Dispute::from($resourceAttributes['dispute']) : null,
         isset($resourceAttributes['download']) ? Download::from($resourceAttributes['download']) : null,
-        isset($resourceAttributes['draft_estimate']) ? DraftEstimate::from($resourceAttributes['draft_estimate']) : null,
         isset($resourceAttributes['draft_request']) ? DraftRequest::from($resourceAttributes['draft_request']) : null,
         isset($resourceAttributes['einvoice']) ? Einvoice::from($resourceAttributes['einvoice']) : null,
         isset($resourceAttributes['email_attachment']) ? EmailAttachment::from($resourceAttributes['email_attachment']) : null,
@@ -1467,6 +1562,7 @@ class Content  {
         isset($resourceAttributes['in_app_subscription']) ? InAppSubscription::from($resourceAttributes['in_app_subscription']) : null,
         isset($resourceAttributes['invoice']) ? Invoice::from($resourceAttributes['invoice']) : null,
         isset($resourceAttributes['invoice_estimate']) ? InvoiceEstimate::from($resourceAttributes['invoice_estimate']) : null,
+        isset($resourceAttributes['invoice_retry_context']) ? InvoiceRetryContext::from($resourceAttributes['invoice_retry_context']) : null,
         isset($resourceAttributes['item']) ? Item::from($resourceAttributes['item']) : null,
         isset($resourceAttributes['item_entitlement']) ? ItemEntitlement::from($resourceAttributes['item_entitlement']) : null,
         isset($resourceAttributes['item_family']) ? ItemFamily::from($resourceAttributes['item_family']) : null,
@@ -1500,6 +1596,8 @@ class Content  {
         isset($resourceAttributes['personalized_offer']) ? PersonalizedOffer::from($resourceAttributes['personalized_offer']) : null,
         isset($resourceAttributes['plan']) ? Plan::from($resourceAttributes['plan']) : null,
         isset($resourceAttributes['portal_session']) ? PortalSession::from($resourceAttributes['portal_session']) : null,
+        isset($resourceAttributes['preference']) ? Preference::from($resourceAttributes['preference']) : null,
+        isset($resourceAttributes['preference_definition']) ? PreferenceDefinition::from($resourceAttributes['preference_definition']) : null,
         isset($resourceAttributes['preference_variant']) ? PreferenceVariant::from($resourceAttributes['preference_variant']) : null,
         isset($resourceAttributes['price_ramp']) ? PriceRamp::from($resourceAttributes['price_ramp']) : null,
         isset($resourceAttributes['price_variant']) ? PriceVariant::from($resourceAttributes['price_variant']) : null,
@@ -1523,6 +1621,7 @@ class Content  {
         isset($resourceAttributes['rule']) ? Rule::from($resourceAttributes['rule']) : null,
         isset($resourceAttributes['site_migration_detail']) ? SiteMigrationDetail::from($resourceAttributes['site_migration_detail']) : null,
         isset($resourceAttributes['subscription']) ? Subscription::from($resourceAttributes['subscription']) : null,
+        isset($resourceAttributes['subscription_credit_rate']) ? SubscriptionCreditRate::from($resourceAttributes['subscription_credit_rate']) : null,
         isset($resourceAttributes['subscription_entitlement']) ? SubscriptionEntitlement::from($resourceAttributes['subscription_entitlement']) : null,
         isset($resourceAttributes['subscription_entitlements_created_detail']) ? SubscriptionEntitlementsCreatedDetail::from($resourceAttributes['subscription_entitlements_created_detail']) : null,
         isset($resourceAttributes['subscription_entitlements_updated_detail']) ? SubscriptionEntitlementsUpdatedDetail::from($resourceAttributes['subscription_entitlements_updated_detail']) : null,
@@ -1538,6 +1637,7 @@ class Content  {
         isset($resourceAttributes['usage_event']) ? UsageEvent::from($resourceAttributes['usage_event']) : null,
         isset($resourceAttributes['usage_file']) ? UsageFile::from($resourceAttributes['usage_file']) : null,
         isset($resourceAttributes['usage_summary']) ? UsageSummary::from($resourceAttributes['usage_summary']) : null,
+        isset($resourceAttributes['value_schema']) ? ValueSchema::from($resourceAttributes['value_schema']) : null,
         isset($resourceAttributes['vaulted_payment_method']) ? VaultedPaymentMethod::from($resourceAttributes['vaulted_payment_method']) : null,
         isset($resourceAttributes['virtual_bank_account']) ? VirtualBankAccount::from($resourceAttributes['virtual_bank_account']) : null,
         isset($resourceAttributes['webhook_endpoint']) ? WebhookEndpoint::from($resourceAttributes['webhook_endpoint']) : null,
@@ -1552,6 +1652,16 @@ class Content  {
     {
         
         $data = array_filter([
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -1724,6 +1834,12 @@ class Content  {
         if($this->alertstatus instanceof AlertStatus){
             $data['alert_status'] = $this->alertstatus->toArray();
         }
+        if($this->allowedvalue instanceof AllowedValue){
+            $data['allowed_value'] = $this->allowedvalue->toArray();
+        }
+        if($this->applicability instanceof Applicability){
+            $data['applicability'] = $this->applicability->toArray();
+        }
         if($this->appliedrule instanceof AppliedRule){
             $data['applied_rule'] = $this->appliedrule->toArray();
         }
@@ -1817,8 +1933,20 @@ class Content  {
         if($this->creditnoteestimate instanceof CreditNoteEstimate){
             $data['credit_note_estimate'] = $this->creditnoteestimate->toArray();
         }
+        if($this->creditrate instanceof CreditRate){
+            $data['credit_rate'] = $this->creditrate->toArray();
+        }
+        if($this->creditrateoverride instanceof CreditRateOverride){
+            $data['credit_rate_override'] = $this->creditrateoverride->toArray();
+        }
         if($this->creditunit instanceof CreditUnit){
             $data['credit_unit'] = $this->creditunit->toArray();
+        }
+        if($this->criteriaschema instanceof CriteriaSchema){
+            $data['criteria_schema'] = $this->criteriaschema->toArray();
+        }
+        if($this->criteriavalueschema instanceof CriteriaValueSchema){
+            $data['criteria_value_schema'] = $this->criteriavalueschema->toArray();
         }
         if($this->currency instanceof Currency){
             $data['currency'] = $this->currency->toArray();
@@ -1846,9 +1974,6 @@ class Content  {
         }
         if($this->download instanceof Download){
             $data['download'] = $this->download->toArray();
-        }
-        if($this->draftestimate instanceof DraftEstimate){
-            $data['draft_estimate'] = $this->draftestimate->toArray();
         }
         if($this->draftrequest instanceof DraftRequest){
             $data['draft_request'] = $this->draftrequest->toArray();
@@ -1942,6 +2067,9 @@ class Content  {
         }
         if($this->invoiceestimate instanceof InvoiceEstimate){
             $data['invoice_estimate'] = $this->invoiceestimate->toArray();
+        }
+        if($this->invoiceretrycontext instanceof InvoiceRetryContext){
+            $data['invoice_retry_context'] = $this->invoiceretrycontext->toArray();
         }
         if($this->item instanceof Item){
             $data['item'] = $this->item->toArray();
@@ -2042,6 +2170,12 @@ class Content  {
         if($this->portalsession instanceof PortalSession){
             $data['portal_session'] = $this->portalsession->toArray();
         }
+        if($this->preference instanceof Preference){
+            $data['preference'] = $this->preference->toArray();
+        }
+        if($this->preferencedefinition instanceof PreferenceDefinition){
+            $data['preference_definition'] = $this->preferencedefinition->toArray();
+        }
         if($this->preferencevariant instanceof PreferenceVariant){
             $data['preference_variant'] = $this->preferencevariant->toArray();
         }
@@ -2111,6 +2245,9 @@ class Content  {
         if($this->subscription instanceof Subscription){
             $data['subscription'] = $this->subscription->toArray();
         }
+        if($this->subscriptioncreditrate instanceof SubscriptionCreditRate){
+            $data['subscription_credit_rate'] = $this->subscriptioncreditrate->toArray();
+        }
         if($this->subscriptionentitlement instanceof SubscriptionEntitlement){
             $data['subscription_entitlement'] = $this->subscriptionentitlement->toArray();
         }
@@ -2155,6 +2292,9 @@ class Content  {
         }
         if($this->usagesummary instanceof UsageSummary){
             $data['usage_summary'] = $this->usagesummary->toArray();
+        }
+        if($this->valueschema instanceof ValueSchema){
+            $data['value_schema'] = $this->valueschema->toArray();
         }
         if($this->vaultedpaymentmethod instanceof VaultedPaymentMethod){
             $data['vaulted_payment_method'] = $this->vaultedpaymentmethod->toArray();

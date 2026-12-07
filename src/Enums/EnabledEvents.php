@@ -77,6 +77,7 @@ enum EnabledEvents : string {
     case PAYMENT_SUCCEEDED = "payment_succeeded";
     case PAYMENT_FAILED = "payment_failed";
     case DUNNING_UPDATED = "dunning_updated";
+    case RETRY_SEGMENT_ASSIGNED = "retry_segment_assigned";
     case PAYMENT_REFUNDED = "payment_refunded";
     case REFUND_FAILED = "refund_failed";
     case PAYMENT_INITIATED = "payment_initiated";

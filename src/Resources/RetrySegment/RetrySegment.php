@@ -17,12 +17,6 @@ class RetrySegment  {
     
     /**
     *
-    * @var ?string $invoice_id
-    */
-    public ?string $invoice_id;
-    
-    /**
-    *
     * @var ?bool $enabled
     */
     public ?bool $enabled;
@@ -47,14 +41,14 @@ class RetrySegment  {
     
     /**
     *
-    * @var ?\Chargebee\Resources\RetrySegment\Enums\ConditionLogic $condition_logic
+    * @var ?\Chargebee\Enums\RetryType $retry_type
     */
-    public ?\Chargebee\Resources\RetrySegment\Enums\ConditionLogic $condition_logic;
+    public ?\Chargebee\Enums\RetryType $retry_type;
     
     /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "id" , "name" , "invoice_id" , "enabled" , "priority" , "criteria" , "retry_settings"  ];
+    protected static array $knownFields = [ "id" , "name" , "enabled" , "priority" , "criteria" , "retry_settings"  ];
 
     /**
     * dynamic properties for resources
@@ -65,37 +59,34 @@ class RetrySegment  {
     private function __construct(
         ?string $id,
         ?string $name,
-        ?string $invoice_id,
         ?bool $enabled,
         ?int $priority,
         mixed $criteria,
         mixed $retry_settings,
-        ?\Chargebee\Resources\RetrySegment\Enums\ConditionLogic $condition_logic,
+        ?\Chargebee\Enums\RetryType $retry_type,
     )
     { 
         $this->id = $id;
         $this->name = $name;
-        $this->invoice_id = $invoice_id;
         $this->enabled = $enabled;
         $this->priority = $priority;
         $this->criteria = $criteria;
-        $this->retry_settings = $retry_settings;  
-        $this->condition_logic = $condition_logic; 
+        $this->retry_settings = $retry_settings; 
+        $this->retry_type = $retry_type;  
     }
 
     public static function from(array $resourceAttributes): self
     { 
         $returnData = new self( $resourceAttributes['id'] ?? null,
         $resourceAttributes['name'] ?? null,
-        $resourceAttributes['invoice_id'] ?? null,
         $resourceAttributes['enabled'] ?? null,
         $resourceAttributes['priority'] ?? null,
         $resourceAttributes['criteria'] ?? null,
         $resourceAttributes['retry_settings'] ?? null,
         
-         
-        isset($resourceAttributes['condition_logic']) ? \Chargebee\Resources\RetrySegment\Enums\ConditionLogic::tryFromValue($resourceAttributes['condition_logic']) : null,
-         
+        
+        isset($resourceAttributes['retry_type']) ? \Chargebee\Enums\RetryType::tryFromValue($resourceAttributes['retry_type']) : null,
+          
         );
        
         return $returnData;
@@ -106,13 +97,12 @@ class RetrySegment  {
         
         $data = array_filter(['id' => $this->id,
         'name' => $this->name,
-        'invoice_id' => $this->invoice_id,
         'enabled' => $this->enabled,
         'priority' => $this->priority,
         'criteria' => $this->criteria,
         'retry_settings' => $this->retry_settings,
         
-        'condition_logic' => $this->condition_logic?->value,
+        'retry_type' => $this->retry_type?->value,
         
         ], function ($value) {
             return $value !== null;

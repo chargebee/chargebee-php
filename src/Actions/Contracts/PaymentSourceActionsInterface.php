@@ -62,7 +62,6 @@ Interface PaymentSourceActionsInterface
     *     country?: string,
     *     },
     * customer_id?: string,
-    *     brand_id?: string,
     *     type?: string,
     *     gateway_account_id?: string,
     *     reference_id?: string,
@@ -122,7 +121,6 @@ Interface PaymentSourceActionsInterface
     *     additional_information?: mixed,
     *     },
     * customer_id?: string,
-    *     brand_id?: string,
     *     replace_primary_payment_source?: bool,
     *     } $params Description of the parameters
     *   
@@ -255,7 +253,6 @@ Interface PaymentSourceActionsInterface
     *     additional_information?: mixed,
     *     },
     * customer_id?: string,
-    *     brand_id?: string,
     *     replace_primary_payment_source?: bool,
     *     } $params Description of the parameters
     *   
@@ -293,7 +290,6 @@ Interface PaymentSourceActionsInterface
     *     billing_address?: mixed,
     *     },
     * customer_id?: string,
-    *     brand_id?: string,
     *     } $params Description of the parameters
     *   
     *   @param array<string, string> $headers
@@ -314,7 +310,6 @@ Interface PaymentSourceActionsInterface
     *     type?: string,
     *     tmp_token?: string,
     *     issuing_country?: string,
-    *     brand_id?: string,
     *     replace_primary_payment_source?: bool,
     *     additional_information?: mixed,
     *     } $params Description of the parameters
@@ -383,7 +378,6 @@ Interface PaymentSourceActionsInterface
     *   @see https://apidocs.chargebee.com/docs/api/payment_sources/create-using-chargebee-token?lang=php-v4
     *   @param array{
     *     customer_id?: string,
-    *     brand_id?: string,
     *     replace_primary_payment_source?: bool,
     *     token_id?: string,
     *     } $params Description of the parameters
@@ -434,7 +428,6 @@ Interface PaymentSourceActionsInterface
     *     billing_address?: mixed,
     *     },
     * customer_id?: string,
-    *     brand_id?: string,
     *     issuing_country?: string,
     *     replace_primary_payment_source?: bool,
     *     } $params Description of the parameters
