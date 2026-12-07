@@ -178,15 +178,15 @@ final class OmnichannelSubscriptionActions implements OmnichannelSubscriptionAct
     *     },
     * updated_at?: array{
     *     after?: mixed,
-    *     between?: mixed,
-    *     on?: mixed,
     *     before?: mixed,
+    *     on?: mixed,
+    *     between?: mixed,
     *     },
     * purchased_at?: array{
     *     after?: mixed,
-    *     between?: mixed,
-    *     on?: mixed,
     *     before?: mixed,
+    *     on?: mixed,
+    *     between?: mixed,
     *     },
     * sort_by?: array{
     *     asc?: string,

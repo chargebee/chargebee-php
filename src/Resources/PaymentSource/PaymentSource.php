@@ -143,12 +143,6 @@ class PaymentSource  {
     
     /**
     *
-    * @var ?string $brand_id
-    */
-    public ?string $brand_id;
-    
-    /**
-    *
     * @var ?\Chargebee\Enums\Type $type
     */
     public ?\Chargebee\Enums\Type $type;
@@ -168,7 +162,7 @@ class PaymentSource  {
     /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "id" , "resource_version" , "updated_at" , "created_at" , "customer_id" , "reference_id" , "gateway_account_id" , "ip_address" , "issuing_country" , "card" , "bank_account" , "boleto" , "billing_address" , "amazon_payment" , "upi" , "paypal" , "venmo" , "klarna_pay_now" , "mandates" , "vault_token" , "network_transaction_reference" , "deleted" , "business_entity_id" , "brand_id"  ];
+    protected static array $knownFields = [ "id" , "resource_version" , "updated_at" , "created_at" , "customer_id" , "reference_id" , "gateway_account_id" , "ip_address" , "issuing_country" , "card" , "bank_account" , "boleto" , "billing_address" , "amazon_payment" , "upi" , "paypal" , "venmo" , "klarna_pay_now" , "mandates" , "vault_token" , "network_transaction_reference" , "deleted" , "business_entity_id"  ];
 
     /**
     * dynamic properties for resources
@@ -200,7 +194,6 @@ class PaymentSource  {
         ?NetworkTransactionReference $network_transaction_reference,
         ?bool $deleted,
         ?string $business_entity_id,
-        ?string $brand_id,
         ?\Chargebee\Enums\Type $type,
         ?\Chargebee\Enums\Gateway $gateway,
         ?\Chargebee\Resources\PaymentSource\Enums\Status $status,
@@ -228,8 +221,7 @@ class PaymentSource  {
         $this->vault_token = $vault_token;
         $this->network_transaction_reference = $network_transaction_reference;
         $this->deleted = $deleted;
-        $this->business_entity_id = $business_entity_id;
-        $this->brand_id = $brand_id; 
+        $this->business_entity_id = $business_entity_id; 
         $this->type = $type;
         $this->gateway = $gateway; 
         $this->status = $status; 
@@ -264,7 +256,6 @@ class PaymentSource  {
         isset($resourceAttributes['network_transaction_reference']) ? NetworkTransactionReference::from($resourceAttributes['network_transaction_reference']) : null,
         $resourceAttributes['deleted'] ?? null,
         $resourceAttributes['business_entity_id'] ?? null,
-        $resourceAttributes['brand_id'] ?? null,
         
         
         isset($resourceAttributes['type']) ? \Chargebee\Enums\Type::tryFromValue($resourceAttributes['type']) : null,
@@ -304,7 +295,6 @@ class PaymentSource  {
         
         'deleted' => $this->deleted,
         'business_entity_id' => $this->business_entity_id,
-        'brand_id' => $this->brand_id,
         
         'type' => $this->type?->value,
         

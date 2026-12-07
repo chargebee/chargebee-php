@@ -1,3 +1,120 @@
+### v4.30.0 (2026-12-07)
+* * *
+### New Resources:
+- `AllowedValue` has been added.
+- `Applicability` has been added.
+- `CreditRate` has been added.
+- `CreditRateOverride` has been added.
+- `CriteriaSchema` has been added.
+- `CriteriaValueSchema` has been added.
+- `InvoiceRetryContext` has been added.
+- `Preference` has been added.
+- `PreferenceDefinition` has been added.
+- `SubscriptionCreditRate` has been added.
+- `ValueSchema` has been added.
+
+
+### New Actions:
+- `export_entitlements` has been added to `Export`.
+- `export_features` has been added to `Export`.
+- `list_retry_segments` has been added to `RetrySegment`.
+
+
+### New Attributes:
+- `accounting_detail` has been added to `Coupon`.
+- `reference_id` has been added to `DraftRequest`.
+- `type` has been added to `DraftRequest`.
+- `retry_type` has been added to `RetrySegment`.
+
+
+### New Parameters:
+- `limit` has been added as query parameter to `list_retry_segments` in `RetrySegment`.
+- `offset` has been added as query parameter to `list_retry_segments` in `RetrySegment`.
+- `accounting_detail` has been added as request body parameter to `update_a_coupon_for_items` in `Coupon`.
+- `accounting_detail` has been added as request body parameter to `create_a_coupon_for_items` in `Coupon`.
+- `entitlement` has been added as request body parameter to `export_entitlements` in `Export`.
+- `feature` has been added as request body parameter to `export_features` in `Export`.
+- `allow_offline_payment_methods` has been added as request body parameter to `checkout_charge-items_and_one-time_charges` in `HostedPage`.
+- `locale` has been added as request body parameter to `create_pricing_page_for_existing_subscription` in `PricingPageSession`.
+- `locale` has been added as request body parameter to `create_pricing_page_for_new_subscription` in `PricingPageSession`.
+- `items_to_add.proration_type` has been added as request body parameter to `create_a_ramp` in `Ramp`.
+- `items_to_update.proration_type` has been added as request body parameter to `create_a_ramp` in `Ramp`.
+- `discounts_to_add.description` has been added as request body parameter to `create_a_ramp` in `Ramp`.
+- `items_to_add.proration_type` has been added as request body parameter to `update_a_subscription_ramp` in `Ramp`.
+- `items_to_update.proration_type` has been added as request body parameter to `update_a_subscription_ramp` in `Ramp`.
+- `discounts_to_add.description` has been added as request body parameter to `update_a_subscription_ramp` in `Ramp`.
+- `discounts.description` has been added as request body parameter to `import_subscription_for_items` in `Subscription`.
+- `item_prices.description` has been added as request body parameter to `create_unbilled_charges_for_item_subscription` in `UnbilledCharge`.
+- `item_prices.entity_description` has been added as request body parameter to `create_unbilled_charges_for_item_subscription` in `UnbilledCharge`.
+- `charges.entity_description` has been added as request body parameter to `create_unbilled_charges_for_item_subscription` in `UnbilledCharge`.
+
+
+### New Events:
+- `retry_segment_assigned` has been added.
+
+
+### Deleted Resources:
+- DraftEstimate has been removed.
+
+
+### Deleted Attributes:
+- `status` has been removed from `DraftEstimate`.
+- `http_status` has been removed from `DraftEstimate`.
+- `created_at` has been removed from `DraftEstimate`.
+- `result` has been removed from `DraftEstimate`.
+- `error_detail` has been removed from `DraftEstimate`.
+- `revision_version` has been removed from `DraftEstimate`.
+- `operation_id` has been removed from `DraftRequest`.
+- `resource_version` has been removed from `DraftRequest`.
+- `revision_version` has been removed from `Execution`.
+- `retry_segment_id` has been removed from `Invoice`.
+- `brand_id` has been removed from `PaymentSource`.
+- `invoice_id` has been removed from `RetrySegment`.
+- `condition_logic` has been removed from `RetrySegment`.
+
+
+### Deleted Parameters:
+- `invoice_id` has been removed as query parameter from `retrieve_a_retry_segment` in `RetrySegment`.
+- `brand_id` has been removed as request body parameter from `create_using_permanent_token` in `PaymentSource`.
+- `brand_id` has been removed as request body parameter from `create_a_card_payment_source` in `PaymentSource`.
+- `brand_id` has been removed as request body parameter from `create_using_payment_intent` in `PaymentSource`.
+- `brand_id` has been removed as request body parameter from `create_a_voucher_payment_method` in `PaymentSource`.
+- `brand_id` has been removed as request body parameter from `create_using_gateway_temporary_token` in `PaymentSource`.
+- `brand_id` has been removed as request body parameter from `create_using_chargebee_token` in `PaymentSource`.
+- `brand_id` has been removed as request body parameter from `create_a_bank_account_payment_source` in `PaymentSource`.
+- `brand_id` has been removed as request body parameter from `create_pricing_page_for_new_subscription` in `PricingPageSession`.
+
+
+### New Enums:
+- `read_write` and `read_only` have been added as new values enum `AccessMode`.
+- `retry_segment_assigned` has been added as a new value enum `EventType`.
+- `request_source` has been added as a new value enum `Operand`.
+- `unbilled_charges`, `update_subscriptions`, `backdating_subscriptions_and_invoices`, `subscription_reactivation`, and `trial_end_actions` have been added as new values enum `PreferenceGroup`.
+- `auto_collect`, `offline`, `direct_debit`, and `real_time_payments` have been added as new values enum `RetryType`.
+- `boolean`, `string`, `numeric`, `timestamp`, `date`, and `list` have been added as new values enum `Type`.
+- `is`, `in`, and `contains` have been added as new values to enum attribute `operator` in `Applicability`.
+- `active` and `archived` have been added as new values to enum attribute `status` in `CreditRate`.
+- `unit` and `package` have been added as new values to enum attribute `conversion_model` in `CreditRate`.
+- `grandfathered`, `end_of_term`, and `immediately` have been added as new values to enum attribute `change_option` in `CreditRate`.
+- `unit` and `package` have been added as new values to enum attribute `conversion_model` in `CreditRateOverride`.
+- `chargebee_api` and `tool` have been added as new values to enum attribute `type` in `DraftRequest`.
+- `and` and `or` have been added as new values to enum attribute `applicability_operator` in `PreferenceDefinition`.
+- `active` and `archived` have been added as new values to enum attribute `status` in `SubscriptionCreditRate`.
+- `unit` and `package` have been added as new values to enum attribute `conversion_model` in `SubscriptionCreditRate`.
+- `unit` and `package` have been added as new values to enum request body parameter `conversion_model` in `set_a_credit_rate_override` of `CreditRate`.
+- `grandfathered`, `end_of_term`, and `immediately` have been added as new values to enum request body parameter `change_option` in `update_a_credit_rate` of `CreditRate`.
+- `unit` and `package` have been added as new values to enum request body parameter `conversion_model` in `update_a_credit_rate` of `CreditRate`.
+- `unit` and `package` have been added as new values to enum request body parameter `conversion_model` in `create_a_credit_rate` of `CreditRate`.
+- `week`, `month`, `year`, and `day` have been added as new values to enum request body parameter `allowed_billing_frequencies.period_unit` in `checkout_gift_subscription_for_items` of `HostedPage`.
+- `week`, `month`, `year`, and `day` have been added as new values to enum request body parameter `allowed_billing_frequencies.period_unit` in `create_checkout_for_a_new_subscription` of `HostedPage`.
+- `week`, `month`, `year`, and `day` have been added as new values to enum request body parameter `allowed_billing_frequencies.period_unit` in `create_checkout_to_update_a_subscription` of `HostedPage`.
+- `archived` and `active` have been added as new values to enum query parameter `status.is` in `list_credit_rates_for_a_subscription` of `SubscriptionCreditRate`.
+- `true` and `false` have been added as new values to enum query parameter `is_overridden.is` in `list_credit_rates_for_a_subscription` of `SubscriptionCreditRate`.
+- `updated_at` and `effective_from` have been added as new values to enum query parameter `sort_by.asc` in `list_credit_rates_for_a_subscription` of `SubscriptionCreditRate`.
+- `updated_at` and `effective_from` have been added as new values to enum query parameter `sort_by.desc` in `list_credit_rates_for_a_subscription` of `SubscriptionCreditRate`.
+
+
+
 ### v4.29.0 (2026-11-13)
 * * *
 ### New Resources:

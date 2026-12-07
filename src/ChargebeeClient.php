@@ -32,6 +32,8 @@ use Chargebee\Actions\Contracts\CouponSetActionsInterface;
 use Chargebee\Actions\CouponSetActions;
 use Chargebee\Actions\Contracts\CreditNoteActionsInterface;
 use Chargebee\Actions\CreditNoteActions;
+use Chargebee\Actions\Contracts\CreditRateActionsInterface;
+use Chargebee\Actions\CreditRateActions;
 use Chargebee\Actions\Contracts\CreditUnitActionsInterface;
 use Chargebee\Actions\CreditUnitActions;
 use Chargebee\Actions\Contracts\CurrencyActionsInterface;
@@ -74,6 +76,8 @@ use Chargebee\Actions\Contracts\InAppSubscriptionActionsInterface;
 use Chargebee\Actions\InAppSubscriptionActions;
 use Chargebee\Actions\Contracts\InvoiceActionsInterface;
 use Chargebee\Actions\InvoiceActions;
+use Chargebee\Actions\Contracts\InvoiceRetryContextActionsInterface;
+use Chargebee\Actions\InvoiceRetryContextActions;
 use Chargebee\Actions\Contracts\ItemActionsInterface;
 use Chargebee\Actions\ItemActions;
 use Chargebee\Actions\Contracts\ItemEntitlementActionsInterface;
@@ -122,6 +126,10 @@ use Chargebee\Actions\Contracts\PlanActionsInterface;
 use Chargebee\Actions\PlanActions;
 use Chargebee\Actions\Contracts\PortalSessionActionsInterface;
 use Chargebee\Actions\PortalSessionActions;
+use Chargebee\Actions\Contracts\PreferenceActionsInterface;
+use Chargebee\Actions\PreferenceActions;
+use Chargebee\Actions\Contracts\PreferenceDefinitionActionsInterface;
+use Chargebee\Actions\PreferenceDefinitionActions;
 use Chargebee\Actions\Contracts\PriceRampActionsInterface;
 use Chargebee\Actions\PriceRampActions;
 use Chargebee\Actions\Contracts\PriceVariantActionsInterface;
@@ -152,6 +160,8 @@ use Chargebee\Actions\Contracts\SiteMigrationDetailActionsInterface;
 use Chargebee\Actions\SiteMigrationDetailActions;
 use Chargebee\Actions\Contracts\SubscriptionActionsInterface;
 use Chargebee\Actions\SubscriptionActions;
+use Chargebee\Actions\Contracts\SubscriptionCreditRateActionsInterface;
+use Chargebee\Actions\SubscriptionCreditRateActions;
 use Chargebee\Actions\Contracts\SubscriptionEntitlementActionsInterface;
 use Chargebee\Actions\SubscriptionEntitlementActions;
 use Chargebee\Actions\Contracts\TimeMachineActionsInterface;
@@ -319,6 +329,10 @@ class ChargebeeClient {
         return new CreditNoteActions($this->httpClientFactory, $this->env);
     }
 
+    public function creditRate() :CreditRateActionsInterface {
+        return new CreditRateActions($this->httpClientFactory, $this->env);
+    }
+
     public function creditUnit() :CreditUnitActionsInterface {
         return new CreditUnitActions($this->httpClientFactory, $this->env);
     }
@@ -401,6 +415,10 @@ class ChargebeeClient {
 
     public function invoice() :InvoiceActionsInterface {
         return new InvoiceActions($this->httpClientFactory, $this->env);
+    }
+
+    public function invoiceRetryContext() :InvoiceRetryContextActionsInterface {
+        return new InvoiceRetryContextActions($this->httpClientFactory, $this->env);
     }
 
     public function item() :ItemActionsInterface {
@@ -499,6 +517,14 @@ class ChargebeeClient {
         return new PortalSessionActions($this->httpClientFactory, $this->env);
     }
 
+    public function preference() :PreferenceActionsInterface {
+        return new PreferenceActions($this->httpClientFactory, $this->env);
+    }
+
+    public function preferenceDefinition() :PreferenceDefinitionActionsInterface {
+        return new PreferenceDefinitionActions($this->httpClientFactory, $this->env);
+    }
+
     public function priceRamp() :PriceRampActionsInterface {
         return new PriceRampActions($this->httpClientFactory, $this->env);
     }
@@ -557,6 +583,10 @@ class ChargebeeClient {
 
     public function subscription() :SubscriptionActionsInterface {
         return new SubscriptionActions($this->httpClientFactory, $this->env);
+    }
+
+    public function subscriptionCreditRate() :SubscriptionCreditRateActionsInterface {
+        return new SubscriptionCreditRateActions($this->httpClientFactory, $this->env);
     }
 
     public function subscriptionEntitlement() :SubscriptionEntitlementActionsInterface {

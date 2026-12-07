@@ -70,6 +70,12 @@ enum Type : string {
     case P24 = "p24";
     case AFFIRM_PAY = "affirm_pay";
     case RAKUTEN_PAY = "rakuten_pay";
+    case BOOLEAN = "boolean";
+    case STRING = "string";
+    case NUMERIC = "numeric";
+    case TIMESTAMP = "timestamp";
+    case DATE = "date";
+    case LIST = "list";
     case FREE_TRIAL = "free_trial";
     case PAY_UP_FRONT = "pay_up_front";
     case PAY_AS_YOU_GO = "pay_as_you_go";

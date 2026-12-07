@@ -1142,6 +1142,7 @@ final class SubscriptionActions implements SubscriptionActionsInterface
     *     included_in_mrr?: bool,
     *     item_price_id?: string,
     *     quantity?: int,
+    *     description?: string,
     *     }>,
     *     charged_items?: array<array{
     *     item_price_id?: string,

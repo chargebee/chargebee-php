@@ -1,6 +1,7 @@
 <?php
 namespace Chargebee\Actions\Contracts;
     
+use Chargebee\Responses\RetrySegmentResponse\ListRetrySegmentResponse;
 use Chargebee\Responses\RetrySegmentResponse\RetrieveRetrySegmentResponse;
 use Exception;
 use Chargebee\Exceptions\PaymentException;
@@ -12,10 +13,25 @@ Interface RetrySegmentActionsInterface
 {
 
     /**
-    *   @see https://apidocs.chargebee.com/docs/api/retry_segments/retrieve-a-retry-segment?lang=php-v4
+    *   @see https://apidocs.chargebee.com/docs/api/retry_segments/list-retry-segments?lang=php-v4
     *   @param array{
-    *     invoice_id?: string,
+    *     limit?: int,
+    *     offset?: string,
     *     } $params Description of the parameters
+    *   
+    *   @param array<string, string> $headers
+    *   @return ListRetrySegmentResponse
+    *   @throws PaymentException
+    *   @throws OperationFailedException
+    *   @throws APIError
+    *   @throws InvalidRequestException
+    *   @throws Exception
+    */
+    public function all(array $params = [], array $headers = []): ListRetrySegmentResponse;
+
+    /**
+    *   @see https://apidocs.chargebee.com/docs/api/retry_segments/retrieve-a-retry-segment?lang=php-v4
+    *   
     *   @param string $id  
     *   @param array<string, string> $headers
     *   @return RetrieveRetrySegmentResponse
@@ -25,7 +41,7 @@ Interface RetrySegmentActionsInterface
     *   @throws InvalidRequestException
     *   @throws Exception
     */
-    public function retrieve(string $id, array $params = [], array $headers = []): RetrieveRetrySegmentResponse;
+    public function retrieve(string $id, array $headers = []): RetrieveRetrySegmentResponse;
 
 }
 ?>

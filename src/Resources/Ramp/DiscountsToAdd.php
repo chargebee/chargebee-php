@@ -17,6 +17,12 @@ class DiscountsToAdd  {
     
     /**
     *
+    * @var ?string $description
+    */
+    public ?string $description;
+    
+    /**
+    *
     * @var ?string $type
     */
     public ?string $type;
@@ -84,7 +90,7 @@ class DiscountsToAdd  {
     /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "id" , "invoice_name" , "type" , "percentage" , "amount" , "quantity" , "duration_type" , "period" , "period_unit" , "included_in_mrr" , "apply_on" , "item_price_id" , "created_at"  ];
+    protected static array $knownFields = [ "id" , "invoice_name" , "description" , "type" , "percentage" , "amount" , "quantity" , "duration_type" , "period" , "period_unit" , "included_in_mrr" , "apply_on" , "item_price_id" , "created_at"  ];
 
     /**
     * dynamic properties for resources
@@ -95,6 +101,7 @@ class DiscountsToAdd  {
     private function __construct(
         ?string $id,
         ?string $invoice_name,
+        ?string $description,
         ?string $type,
         ?float $percentage,
         ?int $amount,
@@ -110,6 +117,7 @@ class DiscountsToAdd  {
     { 
         $this->id = $id;
         $this->invoice_name = $invoice_name;
+        $this->description = $description;
         $this->type = $type;
         $this->percentage = $percentage;
         $this->amount = $amount;
@@ -127,6 +135,7 @@ class DiscountsToAdd  {
     { 
         $returnData = new self( $resourceAttributes['id'] ?? null,
         $resourceAttributes['invoice_name'] ?? null,
+        $resourceAttributes['description'] ?? null,
         $resourceAttributes['type'] ?? null,
         $resourceAttributes['percentage'] ?? null,
         $resourceAttributes['amount'] ?? null,
@@ -150,6 +159,7 @@ class DiscountsToAdd  {
         
         $data = array_filter(['id' => $this->id,
         'invoice_name' => $this->invoice_name,
+        'description' => $this->description,
         'type' => $this->type,
         'percentage' => $this->percentage,
         'amount' => $this->amount,

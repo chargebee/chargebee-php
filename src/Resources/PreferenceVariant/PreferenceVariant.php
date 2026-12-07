@@ -4,19 +4,19 @@ namespace Chargebee\Resources\PreferenceVariant;
 
 class PreferenceVariant  { 
     /**
-    *@deprecated This attribute is deprecated and will be removed in future version.
+    *
     * @var ?string $value
     */
     public ?string $value;
     
     /**
-    *@deprecated This attribute is deprecated and will be removed in future version.
+    *
     * @var ?bool $allow_override_in_interface
     */
     public ?bool $allow_override_in_interface;
     
     /**
-    *@deprecated This attribute is deprecated and will be removed in future version.
+    *
     * @var ?bool $allow_override_in_api
     */
     public ?bool $allow_override_in_api;

@@ -163,6 +163,7 @@ final class HostedPageActions implements HostedPageActionsInterface
     *     redirect_url?: string,
     *     cancel_url?: string,
     *     pass_thru_content?: string,
+    *     allow_offline_payment_methods?: bool,
     *     } $params Description of the parameters
     *   
     *   @param array<string, string> $headers
