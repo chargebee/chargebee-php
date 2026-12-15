@@ -164,6 +164,7 @@ final class HostedPageActions implements HostedPageActionsInterface
     *     cancel_url?: string,
     *     pass_thru_content?: string,
     *     allow_offline_payment_methods?: bool,
+    *     checkout_controls?: mixed,
     *     } $params Description of the parameters
     *   
     *   @param array<string, string> $headers
@@ -177,6 +178,7 @@ final class HostedPageActions implements HostedPageActionsInterface
     public function checkoutOneTimeForItems(array $params, array $headers = []): CheckoutOneTimeForItemsHostedPageResponse
     {
         $jsonKeys = [
+            "checkoutControls" => 0,
         ];
         $payload = ChargebeePayload::builder()
         ->withEnvironment($this->env)
@@ -759,6 +761,7 @@ final class HostedPageActions implements HostedPageActionsInterface
     *     cancel_url?: string,
     *     pass_thru_content?: string,
     *     show_billing_frequency_selector?: bool,
+    *     checkout_controls?: mixed,
     *     allow_offline_payment_methods?: bool,
     *     } $params Description of the parameters
     *   
@@ -773,6 +776,7 @@ final class HostedPageActions implements HostedPageActionsInterface
     public function checkoutNewForItems(array $params, array $headers = []): CheckoutNewForItemsHostedPageResponse
     {
         $jsonKeys = [
+            "checkoutControls" => 0,
         ];
         $payload = ChargebeePayload::builder()
         ->withEnvironment($this->env)
@@ -933,6 +937,7 @@ final class HostedPageActions implements HostedPageActionsInterface
     *     cancel_url?: string,
     *     pass_thru_content?: string,
     *     show_billing_frequency_selector?: bool,
+    *     checkout_controls?: mixed,
     *     allow_offline_payment_methods?: bool,
     *     } $params Description of the parameters
     *   
@@ -947,6 +952,7 @@ final class HostedPageActions implements HostedPageActionsInterface
     public function checkoutExistingForItems(array $params, array $headers = []): CheckoutExistingForItemsHostedPageResponse
     {
         $jsonKeys = [
+            "checkoutControls" => 0,
         ];
         $payload = ChargebeePayload::builder()
         ->withEnvironment($this->env)

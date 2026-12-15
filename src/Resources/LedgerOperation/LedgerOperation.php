@@ -89,6 +89,12 @@ class LedgerOperation  {
     
     /**
     *
+    * @var ?int $sequence_number
+    */
+    public ?int $sequence_number;
+    
+    /**
+    *
     * @var ?\Chargebee\Resources\LedgerOperation\Enums\UnitType $unit_type
     */
     public ?\Chargebee\Resources\LedgerOperation\Enums\UnitType $unit_type;
@@ -102,7 +108,7 @@ class LedgerOperation  {
     /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "id" , "subscription_id" , "unit_id" , "amount" , "provisioned_start_balance" , "provisioned_end_balance" , "overdraft_start_balance" , "overdraft_end_balance" , "parent_ledger_operation_id" , "ledger_operation_timestamp" , "auto_release_timestamp" , "created_at" , "modified_at" , "metadata"  ];
+    protected static array $knownFields = [ "id" , "subscription_id" , "unit_id" , "amount" , "provisioned_start_balance" , "provisioned_end_balance" , "overdraft_start_balance" , "overdraft_end_balance" , "parent_ledger_operation_id" , "ledger_operation_timestamp" , "auto_release_timestamp" , "created_at" , "modified_at" , "metadata" , "sequence_number"  ];
 
     /**
     * dynamic properties for resources
@@ -125,6 +131,7 @@ class LedgerOperation  {
         ?int $created_at,
         ?int $modified_at,
         mixed $metadata,
+        ?int $sequence_number,
         ?\Chargebee\Resources\LedgerOperation\Enums\UnitType $unit_type,
         ?\Chargebee\Resources\LedgerOperation\Enums\Type $type,
     )
@@ -142,7 +149,8 @@ class LedgerOperation  {
         $this->auto_release_timestamp = $auto_release_timestamp;
         $this->created_at = $created_at;
         $this->modified_at = $modified_at;
-        $this->metadata = $metadata;  
+        $this->metadata = $metadata;
+        $this->sequence_number = $sequence_number;  
         $this->unit_type = $unit_type;
         $this->type = $type; 
     }
@@ -163,6 +171,7 @@ class LedgerOperation  {
         $resourceAttributes['created_at'] ?? null,
         $resourceAttributes['modified_at'] ?? null,
         $resourceAttributes['metadata'] ?? null,
+        $resourceAttributes['sequence_number'] ?? null,
         
          
         isset($resourceAttributes['unit_type']) ? \Chargebee\Resources\LedgerOperation\Enums\UnitType::tryFromValue($resourceAttributes['unit_type']) : null,
@@ -191,6 +200,7 @@ class LedgerOperation  {
         'created_at' => $this->created_at,
         'modified_at' => $this->modified_at,
         'metadata' => $this->metadata,
+        'sequence_number' => $this->sequence_number,
         
         'unit_type' => $this->unit_type?->value,
         

@@ -95,6 +95,12 @@ class CreditRate  {
     
     /**
     *
+    * @var ?ScheduledCreditRate $scheduled_credit_rate
+    */
+    public ?ScheduledCreditRate $scheduled_credit_rate;
+    
+    /**
+    *
     * @var ?\Chargebee\Resources\CreditRate\Enums\Status $status
     */
     public ?\Chargebee\Resources\CreditRate\Enums\Status $status;
@@ -112,9 +118,15 @@ class CreditRate  {
     public ?\Chargebee\Resources\CreditRate\Enums\ChangeOption $change_option;
     
     /**
+    *
+    * @var ?\Chargebee\Resources\CreditRate\Enums\VersionStatus $version_status
+    */
+    public ?\Chargebee\Resources\CreditRate\Enums\VersionStatus $version_status;
+    
+    /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "id" , "metered_feature_id" , "credit_unit_id" , "unit" , "package_size" , "credit_cost" , "effective_from" , "effective_to" , "version" , "resource_version" , "updated_at" , "note" , "created_by" , "created_at" , "updated_by"  ];
+    protected static array $knownFields = [ "id" , "metered_feature_id" , "credit_unit_id" , "unit" , "package_size" , "credit_cost" , "effective_from" , "effective_to" , "version" , "resource_version" , "updated_at" , "note" , "created_by" , "created_at" , "updated_by" , "scheduled_credit_rate"  ];
 
     /**
     * dynamic properties for resources
@@ -138,9 +150,11 @@ class CreditRate  {
         ?string $created_by,
         ?int $created_at,
         ?string $updated_by,
+        ?ScheduledCreditRate $scheduled_credit_rate,
         ?\Chargebee\Resources\CreditRate\Enums\Status $status,
         ?\Chargebee\Resources\CreditRate\Enums\ConversionModel $conversion_model,
         ?\Chargebee\Resources\CreditRate\Enums\ChangeOption $change_option,
+        ?\Chargebee\Resources\CreditRate\Enums\VersionStatus $version_status,
     )
     { 
         $this->id = $id;
@@ -157,10 +171,12 @@ class CreditRate  {
         $this->note = $note;
         $this->created_by = $created_by;
         $this->created_at = $created_at;
-        $this->updated_by = $updated_by;  
+        $this->updated_by = $updated_by;
+        $this->scheduled_credit_rate = $scheduled_credit_rate;  
         $this->status = $status;
         $this->conversion_model = $conversion_model;
-        $this->change_option = $change_option; 
+        $this->change_option = $change_option;
+        $this->version_status = $version_status; 
     }
 
     public static function from(array $resourceAttributes): self
@@ -180,6 +196,7 @@ class CreditRate  {
         $resourceAttributes['created_by'] ?? null,
         $resourceAttributes['created_at'] ?? null,
         $resourceAttributes['updated_by'] ?? null,
+        isset($resourceAttributes['scheduled_credit_rate']) ? ScheduledCreditRate::from($resourceAttributes['scheduled_credit_rate']) : null,
         
          
         isset($resourceAttributes['status']) ? \Chargebee\Resources\CreditRate\Enums\Status::tryFromValue($resourceAttributes['status']) : null,
@@ -187,6 +204,8 @@ class CreditRate  {
         isset($resourceAttributes['conversion_model']) ? \Chargebee\Resources\CreditRate\Enums\ConversionModel::tryFromValue($resourceAttributes['conversion_model']) : null,
         
         isset($resourceAttributes['change_option']) ? \Chargebee\Resources\CreditRate\Enums\ChangeOption::tryFromValue($resourceAttributes['change_option']) : null,
+        
+        isset($resourceAttributes['version_status']) ? \Chargebee\Resources\CreditRate\Enums\VersionStatus::tryFromValue($resourceAttributes['version_status']) : null,
          
         );
        
@@ -212,17 +231,23 @@ class CreditRate  {
         'created_at' => $this->created_at,
         'updated_by' => $this->updated_by,
         
+        
         'status' => $this->status?->value,
         
         'conversion_model' => $this->conversion_model?->value,
         
         'change_option' => $this->change_option?->value,
         
+        'version_status' => $this->version_status?->value,
+        
         ], function ($value) {
             return $value !== null;
         });
 
         
+        if($this->scheduled_credit_rate instanceof ScheduledCreditRate){
+            $data['scheduled_credit_rate'] = $this->scheduled_credit_rate->toArray();
+        }
         
 
         

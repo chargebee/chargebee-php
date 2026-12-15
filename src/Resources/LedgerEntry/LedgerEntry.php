@@ -77,6 +77,12 @@ class LedgerEntry  {
     
     /**
     *
+    * @var ?int $sequence_number
+    */
+    public ?int $sequence_number;
+    
+    /**
+    *
     * @var ?\Chargebee\Enums\Type $type
     */
     public ?\Chargebee\Enums\Type $type;
@@ -96,7 +102,7 @@ class LedgerEntry  {
     /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "id" , "subscription_id" , "unit_id" , "amount" , "grant_block_start_balance" , "grant_block_end_balance" , "account_start_balance" , "account_end_balance" , "ledger_operation_id" , "grant_block_id" , "created_at" , "modified_at"  ];
+    protected static array $knownFields = [ "id" , "subscription_id" , "unit_id" , "amount" , "grant_block_start_balance" , "grant_block_end_balance" , "account_start_balance" , "account_end_balance" , "ledger_operation_id" , "grant_block_id" , "created_at" , "modified_at" , "sequence_number"  ];
 
     /**
     * dynamic properties for resources
@@ -117,6 +123,7 @@ class LedgerEntry  {
         ?string $grant_block_id,
         ?int $created_at,
         ?int $modified_at,
+        ?int $sequence_number,
         ?\Chargebee\Enums\Type $type,
         ?\Chargebee\Resources\LedgerEntry\Enums\UnitType $unit_type,
         ?\Chargebee\Resources\LedgerEntry\Enums\AccountType $account_type,
@@ -133,7 +140,8 @@ class LedgerEntry  {
         $this->ledger_operation_id = $ledger_operation_id;
         $this->grant_block_id = $grant_block_id;
         $this->created_at = $created_at;
-        $this->modified_at = $modified_at; 
+        $this->modified_at = $modified_at;
+        $this->sequence_number = $sequence_number; 
         $this->type = $type; 
         $this->unit_type = $unit_type;
         $this->account_type = $account_type; 
@@ -153,6 +161,7 @@ class LedgerEntry  {
         $resourceAttributes['grant_block_id'] ?? null,
         $resourceAttributes['created_at'] ?? null,
         $resourceAttributes['modified_at'] ?? null,
+        $resourceAttributes['sequence_number'] ?? null,
         
         
         isset($resourceAttributes['type']) ? \Chargebee\Enums\Type::tryFromValue($resourceAttributes['type']) : null,
@@ -181,6 +190,7 @@ class LedgerEntry  {
         'grant_block_id' => $this->grant_block_id,
         'created_at' => $this->created_at,
         'modified_at' => $this->modified_at,
+        'sequence_number' => $this->sequence_number,
         
         'type' => $this->type?->value,
         

@@ -34,6 +34,8 @@ use Chargebee\Actions\Contracts\CreditNoteActionsInterface;
 use Chargebee\Actions\CreditNoteActions;
 use Chargebee\Actions\Contracts\CreditRateActionsInterface;
 use Chargebee\Actions\CreditRateActions;
+use Chargebee\Actions\Contracts\CreditRateOverrideActionsInterface;
+use Chargebee\Actions\CreditRateOverrideActions;
 use Chargebee\Actions\Contracts\CreditUnitActionsInterface;
 use Chargebee\Actions\CreditUnitActions;
 use Chargebee\Actions\Contracts\CurrencyActionsInterface;
@@ -88,10 +90,14 @@ use Chargebee\Actions\Contracts\ItemPriceActionsInterface;
 use Chargebee\Actions\ItemPriceActions;
 use Chargebee\Actions\Contracts\LedgerAccountBalanceActionsInterface;
 use Chargebee\Actions\LedgerAccountBalanceActions;
+use Chargebee\Actions\Contracts\LedgerEntryActionsInterface;
+use Chargebee\Actions\LedgerEntryActions;
 use Chargebee\Actions\Contracts\LedgerOperationActionsInterface;
 use Chargebee\Actions\LedgerOperationActions;
 use Chargebee\Actions\Contracts\MeterActionsInterface;
 use Chargebee\Actions\MeterActions;
+use Chargebee\Actions\Contracts\MeterConfigurationActionsInterface;
+use Chargebee\Actions\MeterConfigurationActions;
 use Chargebee\Actions\Contracts\MeteredFeatureActionsInterface;
 use Chargebee\Actions\MeteredFeatureActions;
 use Chargebee\Actions\Contracts\NonSubscriptionActionsInterface;
@@ -333,6 +339,10 @@ class ChargebeeClient {
         return new CreditRateActions($this->httpClientFactory, $this->env);
     }
 
+    public function creditRateOverride() :CreditRateOverrideActionsInterface {
+        return new CreditRateOverrideActions($this->httpClientFactory, $this->env);
+    }
+
     public function creditUnit() :CreditUnitActionsInterface {
         return new CreditUnitActions($this->httpClientFactory, $this->env);
     }
@@ -441,12 +451,20 @@ class ChargebeeClient {
         return new LedgerAccountBalanceActions($this->httpClientFactory, $this->env);
     }
 
+    public function ledgerEntry() :LedgerEntryActionsInterface {
+        return new LedgerEntryActions($this->httpClientFactory, $this->env);
+    }
+
     public function ledgerOperation() :LedgerOperationActionsInterface {
         return new LedgerOperationActions($this->httpClientFactory, $this->env);
     }
 
     public function meter() :MeterActionsInterface {
         return new MeterActions($this->httpClientFactory, $this->env);
+    }
+
+    public function meterConfiguration() :MeterConfigurationActionsInterface {
+        return new MeterConfigurationActions($this->httpClientFactory, $this->env);
     }
 
     public function meteredFeature() :MeteredFeatureActionsInterface {

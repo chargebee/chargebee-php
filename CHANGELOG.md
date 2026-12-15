@@ -1,3 +1,101 @@
+### v4.31.0 (2026-12-15)
+* * *
+### New Resources:
+- `MeterConfiguration` has been added.
+
+
+### New Actions:
+- `cancel_a_scheduled_credit_rate_change` has been added to `CreditRate`.
+- `remove_a_credit_rate_override` has been added to `CreditRateOverride`.
+- `set_a_credit_rate_override` has been added to `CreditRateOverride`.
+- `retrieve_a_credit_rate_override` has been added to `CreditRateOverride`.
+- `cancel_a_scheduled_credit_rate_override_change` has been added to `CreditRateOverride`.
+- `list_ledger_entries` has been added to `LedgerEntry`.
+
+
+### New Attributes:
+- `quote_id` has been added to `CpqQuoteSignature`.
+- `quote_version` has been added to `CpqQuoteSignature`.
+- `customer_id` has been added to `CpqQuoteSignature`.
+- `version_status` has been added to `CreditRate`.
+- `scheduled_credit_rate` has been added to `CreditRate`.
+- `version_status` has been added to `CreditRateOverride`.
+- `scheduled_override` has been added to `CreditRateOverride`.
+- `sequence_number` has been added to `LedgerEntry`.
+- `sequence_number` has been added to `LedgerOperation`.
+- `change_option` has been added to `SubscriptionCreditRate`.
+- `effective_to` has been added to `SubscriptionCreditRate`.
+- `version_status` has been added to `SubscriptionCreditRate`.
+- `scheduled_credit_rate` has been added to `SubscriptionCreditRate`.
+- `scheduled_override` has been added to `SubscriptionCreditRate`.
+
+
+### New Parameters:
+- `subscription_id` has been added as query parameter to `retrieve_a_credit_rate_override` in `CreditRateOverride`.
+- `limit` has been added as query parameter to `list_ledger_entries` in `LedgerEntry`.
+- `offset` has been added as query parameter to `list_ledger_entries` in `LedgerEntry`.
+- `subscription_id` has been added as query parameter to `list_ledger_entries` in `LedgerEntry`.
+- `unit_id` has been added as query parameter to `list_ledger_entries` in `LedgerEntry`.
+- `created_at` has been added as query parameter to `list_ledger_entries` in `LedgerEntry`.
+- `type` has been added as query parameter to `list_ledger_entries` in `LedgerEntry`.
+- `sort_by` has been added as query parameter to `list_ledger_entries` in `LedgerEntry`.
+- `version` has been added as request body parameter to `cancel_a_scheduled_credit_rate_change` in `CreditRate`.
+- `effective_from` has been added as request body parameter to `update_a_credit_rate` in `CreditRate`.
+- `subscription_id` has been added as request body parameter to `remove_a_credit_rate_override` in `CreditRateOverride`.
+- `note` has been added as request body parameter to `remove_a_credit_rate_override` in `CreditRateOverride`.
+- `subscription_id` has been added as request body parameter to `set_a_credit_rate_override` in `CreditRateOverride`.
+- `conversion_model` has been added as request body parameter to `set_a_credit_rate_override` in `CreditRateOverride`.
+- `package_size` has been added as request body parameter to `set_a_credit_rate_override` in `CreditRateOverride`.
+- `credit_cost` has been added as request body parameter to `set_a_credit_rate_override` in `CreditRateOverride`.
+- `effective_from` has been added as request body parameter to `set_a_credit_rate_override` in `CreditRateOverride`.
+- `note` has been added as request body parameter to `set_a_credit_rate_override` in `CreditRateOverride`.
+- `subscription_id` has been added as request body parameter to `cancel_a_scheduled_credit_rate_override_change` in `CreditRateOverride`.
+- `version` has been added as request body parameter to `cancel_a_scheduled_credit_rate_override_change` in `CreditRateOverride`.
+- `checkout_controls` has been added as request body parameter to `checkout_charge-items_and_one-time_charges` in `HostedPage`.
+- `checkout_controls` has been added as request body parameter to `create_checkout_for_a_new_subscription` in `HostedPage`.
+- `checkout_controls` has been added as request body parameter to `create_checkout_to_update_a_subscription` in `HostedPage`.
+
+
+### New Events:
+- `quote_signature_updated` has been added.
+- `quote_signature_signed` has been added.
+- `quote_signature_cancelled` has been added.
+- `quote_signature_created` has been added.
+- `quote_signature_declined` has been added.
+
+
+### Deleted Actions:
+- `remove_a_credit_rate_override` has been removed from `CreditRate`.
+- `set_a_credit_rate_override` has been removed from `CreditRate`.
+- `retrieve_a_credit_rate_override` has been removed from `CreditRate`.
+
+
+### New Enums:
+- `quote_signature_created`, `quote_signature_updated`, `quote_signature_signed`, `quote_signature_declined`, and `quote_signature_cancelled` have been added as new values enum `EventType`.
+- `flexible_monthly_recurring_revenue`, `pause_subscription`, `sub_cancelation`, `gift_subscription`, `account_hierarchy`, `billing_coupon_preferences`, `price_override`, `contract_terms`, `consolidated_invoicing`, `advanced_invoices`, and `auto_adjust_low_amount_due_invoices` have been added as new values enum `PreferenceGroup`.
+- `scheduled`, `current`, and `superseded` have been added as new values to enum attribute `version_status` in `CreditRate`.
+- `active` and `archived` have been added as new values to enum attribute `scheduled_credit_rate.status` in `CreditRate`.
+- `unit` and `package` have been added as new values to enum attribute `scheduled_credit_rate.conversion_model` in `CreditRate`.
+- `grandfathered`, `end_of_term`, and `immediately` have been added as new values to enum attribute `scheduled_credit_rate.change_option` in `CreditRate`.
+- `scheduled`, `current`, and `superseded` have been added as new values to enum attribute `version_status` in `CreditRateOverride`.
+- `unit` and `package` have been added as new values to enum attribute `scheduled_override.conversion_model` in `CreditRateOverride`.
+- `usage_pdf_breakdown` has been added as a new value to enum attribute `name` in `MeterConfiguration`.
+- `grandfathered`, `end_of_term`, and `immediately` have been added as new values to enum attribute `change_option` in `SubscriptionCreditRate`.
+- `scheduled`, `current`, and `superseded` have been added as new values to enum attribute `version_status` in `SubscriptionCreditRate`.
+- `active` and `archived` have been added as new values to enum attribute `scheduled_credit_rate.status` in `SubscriptionCreditRate`.
+- `unit` and `package` have been added as new values to enum attribute `scheduled_credit_rate.conversion_model` in `SubscriptionCreditRate`.
+- `grandfathered`, `end_of_term`, and `immediately` have been added as new values to enum attribute `scheduled_credit_rate.change_option` in `SubscriptionCreditRate`.
+- `unit` and `package` have been added as new values to enum attribute `scheduled_override.conversion_model` in `SubscriptionCreditRate`.
+- `unit` and `package` have been added as new values to enum request body parameter `conversion_model` in `set_a_credit_rate_override` of `CreditRateOverride`.
+- `sequence_number` and `created_at` have been added as new values to enum query parameter `sort_by.asc` in `list_ledger_entries` of `LedgerEntry`.
+- `sequence_number` and `created_at` have been added as new values to enum query parameter `sort_by.desc` in `list_ledger_entries` of `LedgerEntry`.
+- `sequence_number` has been added as a new value to enum query parameter `sort_by.asc` in `list_ledger_operations` of `LedgerOperation`.
+- `sequence_number` has been added as a new value to enum query parameter `sort_by.desc` in `list_ledger_operations` of `LedgerOperation`.
+- `usage_pdf_breakdown` has been added as a new value to enum request body parameter `meter_configurations.name` in `remove_configuration_of_a_metered_feature` of `MeterConfiguration`.
+- `usage_pdf_breakdown` has been added as a new value to enum request body parameter `meter_configurations.name` in `upsert_configurations_of_a_metered_feature` of `MeterConfiguration`.
+
+
+
 ### v4.30.0 (2026-12-07)
 * * *
 ### New Resources:

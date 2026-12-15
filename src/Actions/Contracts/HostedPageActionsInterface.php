@@ -151,6 +151,7 @@ Interface HostedPageActionsInterface
     *     cancel_url?: string,
     *     pass_thru_content?: string,
     *     allow_offline_payment_methods?: bool,
+    *     checkout_controls?: mixed,
     *     } $params Description of the parameters
     *   
     *   @param array<string, string> $headers
@@ -546,6 +547,7 @@ Interface HostedPageActionsInterface
     *     cancel_url?: string,
     *     pass_thru_content?: string,
     *     show_billing_frequency_selector?: bool,
+    *     checkout_controls?: mixed,
     *     allow_offline_payment_methods?: bool,
     *     } $params Description of the parameters
     *   
@@ -680,6 +682,7 @@ Interface HostedPageActionsInterface
     *     cancel_url?: string,
     *     pass_thru_content?: string,
     *     show_billing_frequency_selector?: bool,
+    *     checkout_controls?: mixed,
     *     allow_offline_payment_methods?: bool,
     *     } $params Description of the parameters
     *   

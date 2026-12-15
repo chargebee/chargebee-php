@@ -2,14 +2,12 @@
 namespace Chargebee\Actions;
 
 use Chargebee\Responses\CreditRateResponse\RetrieveCreditRateCreditRateResponse;
-use Chargebee\Responses\CreditRateResponse\RetrieveCreditRateOverrideCreditRateResponse;
 use Chargebee\Responses\CreditRateResponse\CreateCreditRateCreditRateResponse;
 use Chargebee\Responses\CreditRateResponse\ListCreditRateVersionsForMeteredFeatureCreditRateResponse;
+use Chargebee\Responses\CreditRateResponse\CancelScheduledCreditRateChangeCreditRateResponse;
 use Chargebee\Responses\CreditRateResponse\UpdateCreditRateCreditRateResponse;
 use Chargebee\ValueObjects\Encoders\ListParamEncoder;
-use Chargebee\Responses\CreditRateResponse\RemoveCreditRateOverrideCreditRateResponse;
 use Chargebee\Actions\Contracts\CreditRateActionsInterface;
-use Chargebee\Responses\CreditRateResponse\SetCreditRateOverrideCreditRateResponse;
 use Chargebee\ValueObjects\Encoders\URLFormEncoder;
 use Chargebee\ValueObjects\Transporters\ChargebeePayload;
 use Chargebee\ValueObjects\APIRequester;
@@ -99,28 +97,27 @@ final class CreditRateActions implements CreditRateActionsInterface
     }
 
     /**
-    *   @see https://apidocs.chargebee.com/docs/api/credit_rates/remove-a-credit-rate-override?lang=php-v4
+    *   @see https://apidocs.chargebee.com/docs/api/credit_rates/cancel-a-scheduled-credit-rate-change?lang=php-v4
     *   @param array{
-    *     subscription_id?: string,
-    *     note?: string,
+    *     version?: int,
     *     } $params Description of the parameters
     *   @param string $id  
     *   @param array<string, string> $headers
-    *   @return RemoveCreditRateOverrideCreditRateResponse
+    *   @return CancelScheduledCreditRateChangeCreditRateResponse
     *   @throws PaymentException
     *   @throws OperationFailedException
     *   @throws APIError
     *   @throws InvalidRequestException
     *   @throws Exception
     */
-    public function removeCreditRateOverride(string $id, array $params, array $headers = []): RemoveCreditRateOverrideCreditRateResponse
+    public function cancelScheduledCreditRateChange(string $id, array $params, array $headers = []): CancelScheduledCreditRateChangeCreditRateResponse
     {
         $jsonKeys = [
         ];
         $payload = ChargebeePayload::builder()
         ->withEnvironment($this->env)
         ->withHttpMethod("post")
-        ->withUriPaths(["metered_features",$id,"remove_credit_rate_override"])
+        ->withUriPaths(["metered_features",$id,"cancel_scheduled_credit_rate_change"])
         ->withParamEncoder( new URLFormEncoder())
         ->withSubDomain(null)
         ->withJsonKeys($jsonKeys)
@@ -128,57 +125,18 @@ final class CreditRateActions implements CreditRateActionsInterface
         ->withParams($params)
         ->withIdempotent(true)
         ->withTelemetryResource("creditRate")
-        ->withTelemetryOperation("removeCreditRateOverride")
+        ->withTelemetryOperation("cancelScheduledCreditRateChange")
         ->build();
         $apiRequester = new APIRequester($this->httpClientFactory, $this->env);
         $respObject = $apiRequester->makeRequest($payload);
-        return RemoveCreditRateOverrideCreditRateResponse::from($respObject->data, $respObject->headers);
-    }
-
-    /**
-    *   @see https://apidocs.chargebee.com/docs/api/credit_rates/set-a-credit-rate-override?lang=php-v4
-    *   @param array{
-    *     subscription_id?: string,
-    *     conversion_model?: string,
-    *     package_size?: float,
-    *     credit_cost?: float,
-    *     note?: string,
-    *     } $params Description of the parameters
-    *   @param string $id  
-    *   @param array<string, string> $headers
-    *   @return SetCreditRateOverrideCreditRateResponse
-    *   @throws PaymentException
-    *   @throws OperationFailedException
-    *   @throws APIError
-    *   @throws InvalidRequestException
-    *   @throws Exception
-    */
-    public function setCreditRateOverride(string $id, array $params, array $headers = []): SetCreditRateOverrideCreditRateResponse
-    {
-        $jsonKeys = [
-        ];
-        $payload = ChargebeePayload::builder()
-        ->withEnvironment($this->env)
-        ->withHttpMethod("post")
-        ->withUriPaths(["metered_features",$id,"set_credit_rate_override"])
-        ->withParamEncoder( new URLFormEncoder())
-        ->withSubDomain(null)
-        ->withJsonKeys($jsonKeys)
-        ->withHeaders($headers)
-        ->withParams($params)
-        ->withIdempotent(true)
-        ->withTelemetryResource("creditRate")
-        ->withTelemetryOperation("setCreditRateOverride")
-        ->build();
-        $apiRequester = new APIRequester($this->httpClientFactory, $this->env);
-        $respObject = $apiRequester->makeRequest($payload);
-        return SetCreditRateOverrideCreditRateResponse::from($respObject->data, $respObject->headers);
+        return CancelScheduledCreditRateChangeCreditRateResponse::from($respObject->data, $respObject->headers);
     }
 
     /**
     *   @see https://apidocs.chargebee.com/docs/api/credit_rates/update-a-credit-rate?lang=php-v4
     *   @param array{
     *     change_option?: string,
+    *     effective_from?: int,
     *     conversion_model?: string,
     *     package_size?: float,
     *     credit_cost?: float,
@@ -213,41 +171,6 @@ final class CreditRateActions implements CreditRateActionsInterface
         $apiRequester = new APIRequester($this->httpClientFactory, $this->env);
         $respObject = $apiRequester->makeRequest($payload);
         return UpdateCreditRateCreditRateResponse::from($respObject->data, $respObject->headers);
-    }
-
-    /**
-    *   @see https://apidocs.chargebee.com/docs/api/credit_rates/retrieve-a-credit-rate-override?lang=php-v4
-    *   @param array{
-    *     subscription_id?: string,
-    *     } $params Description of the parameters
-    *   @param string $id  
-    *   @param array<string, string> $headers
-    *   @return RetrieveCreditRateOverrideCreditRateResponse
-    *   @throws PaymentException
-    *   @throws OperationFailedException
-    *   @throws APIError
-    *   @throws InvalidRequestException
-    *   @throws Exception
-    */
-    public function retrieveCreditRateOverride(string $id, array $params, array $headers = []): RetrieveCreditRateOverrideCreditRateResponse
-    {
-        $jsonKeys = [
-        ];
-        $payload = ChargebeePayload::builder()
-        ->withEnvironment($this->env)
-        ->withHttpMethod("get")
-        ->withUriPaths(["metered_features",$id,"credit_rate_override"])
-        ->withParamEncoder( new URLFormEncoder())
-        ->withSubDomain(null)
-        ->withJsonKeys($jsonKeys)
-        ->withHeaders($headers)
-        ->withParams($params)
-        ->withTelemetryResource("creditRate")
-        ->withTelemetryOperation("retrieveCreditRateOverride")
-        ->build();
-        $apiRequester = new APIRequester($this->httpClientFactory, $this->env);
-        $respObject = $apiRequester->makeRequest($payload);
-        return RetrieveCreditRateOverrideCreditRateResponse::from($respObject->data, $respObject->headers);
     }
 
     /**

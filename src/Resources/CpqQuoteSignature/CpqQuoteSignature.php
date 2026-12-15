@@ -59,6 +59,24 @@ class CpqQuoteSignature  {
     
     /**
     *
+    * @var ?string $quote_id
+    */
+    public ?string $quote_id;
+    
+    /**
+    *
+    * @var ?int $quote_version
+    */
+    public ?int $quote_version;
+    
+    /**
+    *
+    * @var ?string $customer_id
+    */
+    public ?string $customer_id;
+    
+    /**
+    *
     * @var ?\Chargebee\Resources\CpqQuoteSignature\Enums\Status $status
     */
     public ?\Chargebee\Resources\CpqQuoteSignature\Enums\Status $status;
@@ -78,7 +96,7 @@ class CpqQuoteSignature  {
     /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "id" , "name" , "document_name" , "expires_at" , "timezone" , "provider_request_id" , "provider_document_id" , "created_at" , "modified_at"  ];
+    protected static array $knownFields = [ "id" , "name" , "document_name" , "expires_at" , "timezone" , "provider_request_id" , "provider_document_id" , "created_at" , "modified_at" , "quote_id" , "quote_version" , "customer_id"  ];
 
     /**
     * dynamic properties for resources
@@ -96,6 +114,9 @@ class CpqQuoteSignature  {
         ?string $provider_document_id,
         ?int $created_at,
         ?int $modified_at,
+        ?string $quote_id,
+        ?int $quote_version,
+        ?string $customer_id,
         ?\Chargebee\Resources\CpqQuoteSignature\Enums\Status $status,
         ?\Chargebee\Resources\CpqQuoteSignature\Enums\CustomerAcceptanceMethod $customer_acceptance_method,
         ?\Chargebee\Resources\CpqQuoteSignature\Enums\QuoteType $quote_type,
@@ -109,7 +130,10 @@ class CpqQuoteSignature  {
         $this->provider_request_id = $provider_request_id;
         $this->provider_document_id = $provider_document_id;
         $this->created_at = $created_at;
-        $this->modified_at = $modified_at;  
+        $this->modified_at = $modified_at;
+        $this->quote_id = $quote_id;
+        $this->quote_version = $quote_version;
+        $this->customer_id = $customer_id;  
         $this->status = $status;
         $this->customer_acceptance_method = $customer_acceptance_method;
         $this->quote_type = $quote_type; 
@@ -126,6 +150,9 @@ class CpqQuoteSignature  {
         $resourceAttributes['provider_document_id'] ?? null,
         $resourceAttributes['created_at'] ?? null,
         $resourceAttributes['modified_at'] ?? null,
+        $resourceAttributes['quote_id'] ?? null,
+        $resourceAttributes['quote_version'] ?? null,
+        $resourceAttributes['customer_id'] ?? null,
         
          
         isset($resourceAttributes['status']) ? \Chargebee\Resources\CpqQuoteSignature\Enums\Status::tryFromValue($resourceAttributes['status']) : null,
@@ -151,6 +178,9 @@ class CpqQuoteSignature  {
         'provider_document_id' => $this->provider_document_id,
         'created_at' => $this->created_at,
         'modified_at' => $this->modified_at,
+        'quote_id' => $this->quote_id,
+        'quote_version' => $this->quote_version,
+        'customer_id' => $this->customer_id,
         
         'status' => $this->status?->value,
         
