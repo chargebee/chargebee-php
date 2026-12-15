@@ -117,6 +117,11 @@ enum EventType : string {
     case QUOTE_CREATED = "quote_created";
     case QUOTE_UPDATED = "quote_updated";
     case QUOTE_DELETED = "quote_deleted";
+    case QUOTE_SIGNATURE_CREATED = "quote_signature_created";
+    case QUOTE_SIGNATURE_UPDATED = "quote_signature_updated";
+    case QUOTE_SIGNATURE_SIGNED = "quote_signature_signed";
+    case QUOTE_SIGNATURE_DECLINED = "quote_signature_declined";
+    case QUOTE_SIGNATURE_CANCELLED = "quote_signature_cancelled";
     case TAX_WITHHELD_RECORDED = "tax_withheld_recorded";
     case TAX_WITHHELD_DELETED = "tax_withheld_deleted";
     case TAX_WITHHELD_REFUNDED = "tax_withheld_refunded";

@@ -107,16 +107,16 @@ Interface OmnichannelSubscriptionActionsInterface
     *     not_in?: mixed,
     *     },
     * updated_at?: array{
-    *     after?: mixed,
+    *     between?: mixed,
     *     before?: mixed,
     *     on?: mixed,
-    *     between?: mixed,
+    *     after?: mixed,
     *     },
     * purchased_at?: array{
-    *     after?: mixed,
+    *     between?: mixed,
     *     before?: mixed,
     *     on?: mixed,
-    *     between?: mixed,
+    *     after?: mixed,
     *     },
     * sort_by?: array{
     *     asc?: string,

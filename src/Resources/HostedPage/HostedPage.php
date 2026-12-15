@@ -6,6 +6,12 @@ use Chargebee\Resources\Content\Content;
 class HostedPage  { 
     /**
     *
+    * @var ?string $brand_id
+    */
+    public ?string $brand_id;
+    
+    /**
+    *
     * @var ?string $id
     */
     public ?string $id;
@@ -72,12 +78,6 @@ class HostedPage  {
     
     /**
     *
-    * @var ?string $brand_id
-    */
-    public ?string $brand_id;
-    
-    /**
-    *
     * @var ?\Chargebee\Enums\Layout $layout
     */
     public ?\Chargebee\Enums\Layout $layout;
@@ -103,7 +103,7 @@ class HostedPage  {
     /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "id" , "url" , "pass_thru_content" , "embed" , "created_at" , "expires_at" , "content" , "updated_at" , "resource_version" , "checkout_info" , "business_entity_id" , "brand_id"  ];
+    protected static array $knownFields = [ "brand_id" , "id" , "url" , "pass_thru_content" , "embed" , "created_at" , "expires_at" , "content" , "updated_at" , "resource_version" , "checkout_info" , "business_entity_id"  ];
 
     /**
     * dynamic properties for resources
@@ -112,6 +112,7 @@ class HostedPage  {
     protected $_data = [];
 
     private function __construct(
+        ?string $brand_id,
         ?string $id,
         ?string $url,
         ?string $pass_thru_content,
@@ -123,13 +124,13 @@ class HostedPage  {
         ?int $resource_version,
         mixed $checkout_info,
         ?string $business_entity_id,
-        ?string $brand_id,
         ?\Chargebee\Enums\Layout $layout,
         ?\Chargebee\Resources\HostedPage\Enums\Type $type,
         ?\Chargebee\Resources\HostedPage\Enums\State $state,
         ?\Chargebee\Resources\HostedPage\Enums\FailureReason $failure_reason,
     )
     { 
+        $this->brand_id = $brand_id;
         $this->id = $id;
         $this->url = $url;
         $this->pass_thru_content = $pass_thru_content;
@@ -140,8 +141,7 @@ class HostedPage  {
         $this->updated_at = $updated_at;
         $this->resource_version = $resource_version;
         $this->checkout_info = $checkout_info;
-        $this->business_entity_id = $business_entity_id;
-        $this->brand_id = $brand_id; 
+        $this->business_entity_id = $business_entity_id; 
         $this->layout = $layout; 
         $this->type = $type;
         $this->state = $state;
@@ -150,7 +150,8 @@ class HostedPage  {
 
     public static function from(array $resourceAttributes): self
     { 
-        $returnData = new self( $resourceAttributes['id'] ?? null,
+        $returnData = new self( $resourceAttributes['brand_id'] ?? null,
+        $resourceAttributes['id'] ?? null,
         $resourceAttributes['url'] ?? null,
         $resourceAttributes['pass_thru_content'] ?? null,
         $resourceAttributes['embed'] ?? null,
@@ -161,7 +162,6 @@ class HostedPage  {
         $resourceAttributes['resource_version'] ?? null,
         $resourceAttributes['checkout_info'] ?? null,
         $resourceAttributes['business_entity_id'] ?? null,
-        $resourceAttributes['brand_id'] ?? null,
         
         
         isset($resourceAttributes['layout']) ? \Chargebee\Enums\Layout::tryFromValue($resourceAttributes['layout']) : null,
@@ -180,7 +180,8 @@ class HostedPage  {
     public function toArray(): array
     {
         
-        $data = array_filter(['id' => $this->id,
+        $data = array_filter(['brand_id' => $this->brand_id,
+        'id' => $this->id,
         'url' => $this->url,
         'pass_thru_content' => $this->pass_thru_content,
         'embed' => $this->embed,
@@ -191,7 +192,6 @@ class HostedPage  {
         'resource_version' => $this->resource_version,
         'checkout_info' => $this->checkout_info,
         'business_entity_id' => $this->business_entity_id,
-        'brand_id' => $this->brand_id,
         
         'layout' => $this->layout?->value,
         

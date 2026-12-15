@@ -47,6 +47,12 @@ class SubscriptionCreditRate  {
     
     /**
     *
+    * @var ?int $effective_to
+    */
+    public ?int $effective_to;
+    
+    /**
+    *
     * @var ?int $version
     */
     public ?int $version;
@@ -107,6 +113,18 @@ class SubscriptionCreditRate  {
     
     /**
     *
+    * @var ?ScheduledCreditRate $scheduled_credit_rate
+    */
+    public ?ScheduledCreditRate $scheduled_credit_rate;
+    
+    /**
+    *
+    * @var ?ScheduledOverride $scheduled_override
+    */
+    public ?ScheduledOverride $scheduled_override;
+    
+    /**
+    *
     * @var ?\Chargebee\Resources\SubscriptionCreditRate\Enums\Status $status
     */
     public ?\Chargebee\Resources\SubscriptionCreditRate\Enums\Status $status;
@@ -118,9 +136,21 @@ class SubscriptionCreditRate  {
     public ?\Chargebee\Resources\SubscriptionCreditRate\Enums\ConversionModel $conversion_model;
     
     /**
+    *
+    * @var ?\Chargebee\Resources\SubscriptionCreditRate\Enums\ChangeOption $change_option
+    */
+    public ?\Chargebee\Resources\SubscriptionCreditRate\Enums\ChangeOption $change_option;
+    
+    /**
+    *
+    * @var ?\Chargebee\Resources\SubscriptionCreditRate\Enums\VersionStatus $version_status
+    */
+    public ?\Chargebee\Resources\SubscriptionCreditRate\Enums\VersionStatus $version_status;
+    
+    /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "id" , "metered_feature_id" , "credit_unit_id" , "unit" , "package_size" , "credit_cost" , "effective_from" , "version" , "resource_version" , "updated_at" , "note" , "created_by" , "created_at" , "updated_by" , "subscription_id" , "is_overridden" , "credit_rate_version"  ];
+    protected static array $knownFields = [ "id" , "metered_feature_id" , "credit_unit_id" , "unit" , "package_size" , "credit_cost" , "effective_from" , "effective_to" , "version" , "resource_version" , "updated_at" , "note" , "created_by" , "created_at" , "updated_by" , "subscription_id" , "is_overridden" , "credit_rate_version" , "scheduled_credit_rate" , "scheduled_override"  ];
 
     /**
     * dynamic properties for resources
@@ -136,6 +166,7 @@ class SubscriptionCreditRate  {
         ?float $package_size,
         ?float $credit_cost,
         ?int $effective_from,
+        ?int $effective_to,
         ?int $version,
         ?int $resource_version,
         ?int $updated_at,
@@ -146,8 +177,12 @@ class SubscriptionCreditRate  {
         ?string $subscription_id,
         ?bool $is_overridden,
         ?int $credit_rate_version,
+        ?ScheduledCreditRate $scheduled_credit_rate,
+        ?ScheduledOverride $scheduled_override,
         ?\Chargebee\Resources\SubscriptionCreditRate\Enums\Status $status,
         ?\Chargebee\Resources\SubscriptionCreditRate\Enums\ConversionModel $conversion_model,
+        ?\Chargebee\Resources\SubscriptionCreditRate\Enums\ChangeOption $change_option,
+        ?\Chargebee\Resources\SubscriptionCreditRate\Enums\VersionStatus $version_status,
     )
     { 
         $this->id = $id;
@@ -157,6 +192,7 @@ class SubscriptionCreditRate  {
         $this->package_size = $package_size;
         $this->credit_cost = $credit_cost;
         $this->effective_from = $effective_from;
+        $this->effective_to = $effective_to;
         $this->version = $version;
         $this->resource_version = $resource_version;
         $this->updated_at = $updated_at;
@@ -166,9 +202,13 @@ class SubscriptionCreditRate  {
         $this->updated_by = $updated_by;
         $this->subscription_id = $subscription_id;
         $this->is_overridden = $is_overridden;
-        $this->credit_rate_version = $credit_rate_version;  
+        $this->credit_rate_version = $credit_rate_version;
+        $this->scheduled_credit_rate = $scheduled_credit_rate;
+        $this->scheduled_override = $scheduled_override;  
         $this->status = $status;
-        $this->conversion_model = $conversion_model; 
+        $this->conversion_model = $conversion_model;
+        $this->change_option = $change_option;
+        $this->version_status = $version_status; 
     }
 
     public static function from(array $resourceAttributes): self
@@ -180,6 +220,7 @@ class SubscriptionCreditRate  {
         $resourceAttributes['package_size'] ?? null,
         $resourceAttributes['credit_cost'] ?? null,
         $resourceAttributes['effective_from'] ?? null,
+        $resourceAttributes['effective_to'] ?? null,
         $resourceAttributes['version'] ?? null,
         $resourceAttributes['resource_version'] ?? null,
         $resourceAttributes['updated_at'] ?? null,
@@ -190,11 +231,17 @@ class SubscriptionCreditRate  {
         $resourceAttributes['subscription_id'] ?? null,
         $resourceAttributes['is_overridden'] ?? null,
         $resourceAttributes['credit_rate_version'] ?? null,
+        isset($resourceAttributes['scheduled_credit_rate']) ? ScheduledCreditRate::from($resourceAttributes['scheduled_credit_rate']) : null,
+        isset($resourceAttributes['scheduled_override']) ? ScheduledOverride::from($resourceAttributes['scheduled_override']) : null,
         
          
         isset($resourceAttributes['status']) ? \Chargebee\Resources\SubscriptionCreditRate\Enums\Status::tryFromValue($resourceAttributes['status']) : null,
         
         isset($resourceAttributes['conversion_model']) ? \Chargebee\Resources\SubscriptionCreditRate\Enums\ConversionModel::tryFromValue($resourceAttributes['conversion_model']) : null,
+        
+        isset($resourceAttributes['change_option']) ? \Chargebee\Resources\SubscriptionCreditRate\Enums\ChangeOption::tryFromValue($resourceAttributes['change_option']) : null,
+        
+        isset($resourceAttributes['version_status']) ? \Chargebee\Resources\SubscriptionCreditRate\Enums\VersionStatus::tryFromValue($resourceAttributes['version_status']) : null,
          
         );
        
@@ -211,6 +258,7 @@ class SubscriptionCreditRate  {
         'package_size' => $this->package_size,
         'credit_cost' => $this->credit_cost,
         'effective_from' => $this->effective_from,
+        'effective_to' => $this->effective_to,
         'version' => $this->version,
         'resource_version' => $this->resource_version,
         'updated_at' => $this->updated_at,
@@ -222,15 +270,27 @@ class SubscriptionCreditRate  {
         'is_overridden' => $this->is_overridden,
         'credit_rate_version' => $this->credit_rate_version,
         
+        
+        
         'status' => $this->status?->value,
         
         'conversion_model' => $this->conversion_model?->value,
+        
+        'change_option' => $this->change_option?->value,
+        
+        'version_status' => $this->version_status?->value,
         
         ], function ($value) {
             return $value !== null;
         });
 
         
+        if($this->scheduled_credit_rate instanceof ScheduledCreditRate){
+            $data['scheduled_credit_rate'] = $this->scheduled_credit_rate->toArray();
+        }
+        if($this->scheduled_override instanceof ScheduledOverride){
+            $data['scheduled_override'] = $this->scheduled_override->toArray();
+        }
         
 
         

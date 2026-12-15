@@ -94,6 +94,7 @@ use Chargebee\Resources\LedgerEntry\LedgerEntry;
 use Chargebee\Resources\LedgerOperation\LedgerOperation;
 use Chargebee\Resources\Metadata\Metadata;
 use Chargebee\Resources\Meter\Meter;
+use Chargebee\Resources\MeterConfiguration\MeterConfiguration;
 use Chargebee\Resources\MeteredFeature\MeteredFeature;
 use Chargebee\Resources\NonSubscription\NonSubscription;
 use Chargebee\Resources\OfferEvent\OfferEvent;
@@ -725,6 +726,12 @@ class Content  {
     
     /**
     *
+    * @var ?MeterConfiguration $meterconfiguration
+    */
+    public ?MeterConfiguration $meterconfiguration;
+    
+    /**
+    *
     * @var ?MeteredFeature $meteredfeature
     */
     public ?MeteredFeature $meteredfeature;
@@ -1140,7 +1147,7 @@ class Content  {
     /**
     * @var array<string> $knownFields
     */
-    protected static array $knownFields = [ "addon" , "address" , "advance_invoice_schedule" , "alert" , "alert_status" , "allowed_value" , "applicability" , "applied_rule" , "apply_rule" , "async_response" , "async_response_list" , "attached_item" , "attribute" , "billing_configuration" , "billing_line_item" , "billing_metadata" , "brand" , "business_entity" , "business_entity_transfer" , "business_rule" , "business_ruleset" , "business_ruleset_rule" , "card" , "citation" , "collections_dispute" , "collections_payment_promise" , "collections_reminder_sequence" , "column_definition" , "comment" , "configuration" , "contact" , "contract_term" , "coupon" , "coupon_code" , "coupon_set" , "cpq_quote_signature" , "credit_note" , "credit_note_estimate" , "credit_rate" , "credit_rate_override" , "credit_unit" , "criteria_schema" , "criteria_value_schema" , "currency" , "custom_data" , "custom_data_schema" , "customer" , "customer_entitlement" , "differential_price" , "discount" , "dispute" , "download" , "draft_request" , "einvoice" , "email_attachment" , "email_conversation" , "email_log" , "email_message" , "entitlement" , "entitlement_override" , "estimate" , "event" , "execution" , "export" , "feature" , "filter_condition" , "gateway_error_detail" , "gateway_payment_method_token" , "gateway_request_log" , "gateway_webhook_log" , "gift" , "grant_block" , "group_by_attribute" , "group_by_recommendation" , "hierarchy" , "hosted_page" , "impacted_customer" , "impacted_item" , "impacted_item_price" , "impacted_subscription" , "in_app_subscription" , "invoice" , "invoice_estimate" , "invoice_retry_context" , "item" , "item_entitlement" , "item_family" , "item_price" , "ledger_account_balance" , "ledger_entry" , "ledger_operation" , "metadata" , "meter" , "metered_feature" , "non_subscription" , "offer_event" , "offer_fulfillment" , "omnichannel_one_time_order" , "omnichannel_one_time_order_item" , "omnichannel_subscription" , "omnichannel_subscription_item" , "omnichannel_subscription_item_metric" , "omnichannel_subscription_item_offer" , "omnichannel_subscription_item_scheduled_change" , "omnichannel_transaction" , "order" , "organization_detail" , "payment_intent" , "payment_reference_number" , "payment_schedule" , "payment_schedule_estimate" , "payment_schedule_scheme" , "payment_source" , "payment_voucher" , "personalized_offer" , "plan" , "portal_session" , "preference" , "preference_definition" , "preference_variant" , "price_ramp" , "price_variant" , "pricing_page_session" , "private_note" , "promotional_credit" , "promotional_grant" , "purchase" , "quote" , "quote_entitlement" , "quote_line_group" , "quoted_charge" , "quoted_delta_ramp" , "quoted_ramp" , "quoted_subscription" , "ramp" , "ramp_interval" , "recorded_purchase" , "resource_migration" , "retry_segment" , "rule" , "site_migration_detail" , "subscription" , "subscription_credit_rate" , "subscription_entitlement" , "subscription_entitlements_created_detail" , "subscription_entitlements_updated_detail" , "subscription_estimate" , "tax_withheld" , "third_party_payment_method" , "time_machine" , "token" , "transaction" , "unbilled_charge" , "usage" , "usage_charge" , "usage_event" , "usage_file" , "usage_summary" , "value_schema" , "vaulted_payment_method" , "virtual_bank_account" , "webhook_endpoint"  ];
+    protected static array $knownFields = [ "addon" , "address" , "advance_invoice_schedule" , "alert" , "alert_status" , "allowed_value" , "applicability" , "applied_rule" , "apply_rule" , "async_response" , "async_response_list" , "attached_item" , "attribute" , "billing_configuration" , "billing_line_item" , "billing_metadata" , "brand" , "business_entity" , "business_entity_transfer" , "business_rule" , "business_ruleset" , "business_ruleset_rule" , "card" , "citation" , "collections_dispute" , "collections_payment_promise" , "collections_reminder_sequence" , "column_definition" , "comment" , "configuration" , "contact" , "contract_term" , "coupon" , "coupon_code" , "coupon_set" , "cpq_quote_signature" , "credit_note" , "credit_note_estimate" , "credit_rate" , "credit_rate_override" , "credit_unit" , "criteria_schema" , "criteria_value_schema" , "currency" , "custom_data" , "custom_data_schema" , "customer" , "customer_entitlement" , "differential_price" , "discount" , "dispute" , "download" , "draft_request" , "einvoice" , "email_attachment" , "email_conversation" , "email_log" , "email_message" , "entitlement" , "entitlement_override" , "estimate" , "event" , "execution" , "export" , "feature" , "filter_condition" , "gateway_error_detail" , "gateway_payment_method_token" , "gateway_request_log" , "gateway_webhook_log" , "gift" , "grant_block" , "group_by_attribute" , "group_by_recommendation" , "hierarchy" , "hosted_page" , "impacted_customer" , "impacted_item" , "impacted_item_price" , "impacted_subscription" , "in_app_subscription" , "invoice" , "invoice_estimate" , "invoice_retry_context" , "item" , "item_entitlement" , "item_family" , "item_price" , "ledger_account_balance" , "ledger_entry" , "ledger_operation" , "metadata" , "meter" , "meter_configuration" , "metered_feature" , "non_subscription" , "offer_event" , "offer_fulfillment" , "omnichannel_one_time_order" , "omnichannel_one_time_order_item" , "omnichannel_subscription" , "omnichannel_subscription_item" , "omnichannel_subscription_item_metric" , "omnichannel_subscription_item_offer" , "omnichannel_subscription_item_scheduled_change" , "omnichannel_transaction" , "order" , "organization_detail" , "payment_intent" , "payment_reference_number" , "payment_schedule" , "payment_schedule_estimate" , "payment_schedule_scheme" , "payment_source" , "payment_voucher" , "personalized_offer" , "plan" , "portal_session" , "preference" , "preference_definition" , "preference_variant" , "price_ramp" , "price_variant" , "pricing_page_session" , "private_note" , "promotional_credit" , "promotional_grant" , "purchase" , "quote" , "quote_entitlement" , "quote_line_group" , "quoted_charge" , "quoted_delta_ramp" , "quoted_ramp" , "quoted_subscription" , "ramp" , "ramp_interval" , "recorded_purchase" , "resource_migration" , "retry_segment" , "rule" , "site_migration_detail" , "subscription" , "subscription_credit_rate" , "subscription_entitlement" , "subscription_entitlements_created_detail" , "subscription_entitlements_updated_detail" , "subscription_estimate" , "tax_withheld" , "third_party_payment_method" , "time_machine" , "token" , "transaction" , "unbilled_charge" , "usage" , "usage_charge" , "usage_event" , "usage_file" , "usage_summary" , "value_schema" , "vaulted_payment_method" , "virtual_bank_account" , "webhook_endpoint"  ];
 
     /**
     * dynamic properties for resources
@@ -1242,6 +1249,7 @@ class Content  {
         ?LedgerOperation $ledgeroperation,
         ?Metadata $metadata,
         ?Meter $meter,
+        ?MeterConfiguration $meterconfiguration,
         ?MeteredFeature $meteredfeature,
         ?NonSubscription $nonsubscription,
         ?OfferEvent $offerevent,
@@ -1406,6 +1414,7 @@ class Content  {
         $this->ledgeroperation = $ledgeroperation;
         $this->metadata = $metadata;
         $this->meter = $meter;
+        $this->meterconfiguration = $meterconfiguration;
         $this->meteredfeature = $meteredfeature;
         $this->nonsubscription = $nonsubscription;
         $this->offerevent = $offerevent;
@@ -1572,6 +1581,7 @@ class Content  {
         isset($resourceAttributes['ledger_operation']) ? LedgerOperation::from($resourceAttributes['ledger_operation']) : null,
         isset($resourceAttributes['metadata']) ? Metadata::from($resourceAttributes['metadata']) : null,
         isset($resourceAttributes['meter']) ? Meter::from($resourceAttributes['meter']) : null,
+        isset($resourceAttributes['meter_configuration']) ? MeterConfiguration::from($resourceAttributes['meter_configuration']) : null,
         isset($resourceAttributes['metered_feature']) ? MeteredFeature::from($resourceAttributes['metered_feature']) : null,
         isset($resourceAttributes['non_subscription']) ? NonSubscription::from($resourceAttributes['non_subscription']) : null,
         isset($resourceAttributes['offer_event']) ? OfferEvent::from($resourceAttributes['offer_event']) : null,
@@ -1652,6 +1662,7 @@ class Content  {
     {
         
         $data = array_filter([
+        
         
         
         
@@ -2097,6 +2108,9 @@ class Content  {
         }
         if($this->meter instanceof Meter){
             $data['meter'] = $this->meter->toArray();
+        }
+        if($this->meterconfiguration instanceof MeterConfiguration){
+            $data['meter_configuration'] = $this->meterconfiguration->toArray();
         }
         if($this->meteredfeature instanceof MeteredFeature){
             $data['metered_feature'] = $this->meteredfeature->toArray();
